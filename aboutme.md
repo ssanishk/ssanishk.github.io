@@ -1,19 +1,20 @@
 ---
 layout: page
 title: About me
-subtitle: A simple & humble soul seeking the bliss of Knowledge & Serendipity!!!
+subtitle: A simple & humble soul seeking the bliss of Infinite Knowledge & Serendipity!!!
 ---
 
-My name is Bilwasiva Basu Mallick.  I have done my Master's in Computer Science & Bachelor's in EEE. These following qualities define me:
+My name is Bilwasiva Basu Mallick.  I have done my Master's & Bachelor's in Computer Science. These following qualities define me:
 
-- Master's in Computer Science Engineering.
-- AI-ML-DL & Data Science Enthusiast.
+- Working as an Applied Scientist at Amazon with 6+ YOE in AI/ML
+- Bachelor's & Master's in Computer Science Engineering.
+- AI-ML & DSA Enthusiast.
 - Competitive Coder & Tech Geek.
-- Interest in Computer Vision & Quantum Computing.
-- Experience in Open Source Development.
-- I'm passionate about creative writing.
-- I Love Algorithms, Maths, Problem Solving & Cricket.
-- Truth Seeker + Quizzer + Knowledge Aficionado + Photorapher + Detail Oriented.
+- Interest in Deep Computer Vision, Advanced ML & Quantum Computing.
+- Experience in Open Source Development, HLD/LLD System Design, Software Development.
+- I'm passionate about mentorship, creative writing, product development, business & finance.
+- I Love ML, Algorithms, Maths, Problem Solving & Sports.
+- Truth Seeker + Quizzer + Knowledge Aficionado + Photorapher + Detail Oriented individual.
 - Favourite Pastime- Spending time with Parents & talking with them about everything under the sun.
 - And lastly, a grand welcome to my page: I'm always here to help you.
 
