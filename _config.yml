@@ -4,7 +4,7 @@
 title: Welcome to Bilwa's Portfolio
 
 # Short description of your site
-description: A simple & humble soul seeking the bliss of Knowledge & Serendipity!!!
+description: A simple & humble soul seeking the bliss of Infinite Knowledge & Serendipity!!!
 
 # --- Local development options ---
 # If your website is hosted locally rather than on GitHub, then you need to uncomment the next two parameters to set the url and baseurl
@@ -24,7 +24,7 @@ navbar-links:
   Resources:
     - My Medium Blogl: "https://medium.com/@f2015020"
     - My Wordpress Blog: "https://bilwasiva.wordpress.com/"
-  Resume: "https://drive.google.com/file/d/1Hagmt5CgR0xjXcZPJ08lXc2QrXJLr8QE/view?usp=sharing"
+  Resume: "https://drive.google.com/file/d/1yQnMmR5Y7-MK-S-UNNdtIey62S8aRHCC/view?usp=sharing"
   My Projects: "https://github.com/bilwa496"
   Author's home: "https://bilwa496.github.io/"
 
@@ -70,19 +70,18 @@ author:
 # If you want to add a new link that isn't here, you'll need to also edit the file _data/SocialNetworks.yml
 social-network-links:
   rss: true
-  email: "tintinmyself@gmail.com"
-  linkedin: bilwasiva-basu-mallick-503795109
+  email: "bilwa496.senior.ml.scientist@gmail.com"
+  linkedin: bilwasiva
   github: bilwa496
   twitter: bilwasiva
 #  reddit: yourname
-#  linkedin: daattali
 #  xing: yourname
 #  stackoverflow: "3943160/daattali"
-#  snapchat: deanat78
-#  instagram: deanat78
-#  youtube: user/deanat78
+#  snapchat: 
+#  instagram: 
+   youtube: https://www.youtube.com/c/BilwasivaBasuMallick
 #  spotify: yourname
-#  telephone: +14159998888
+   telephone: +91 7980893569
 #  steam: deanat78
 #  twitch: yourname
 #  yelp: yourname
