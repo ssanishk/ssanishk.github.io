@@ -23,3 +23,5 @@ What else do you need?
 ### my history
 
 Have a look at my portfolio and blogs/ Feel free to navigate through my technological & creative musings at [my blog](https://bilwasiva.wordpress.com/) and it will quench **all** your curiosities.
+
+For any Senior/Lead Machine Learning/ Applied/ Research Scientist openings in your team, reach out to me in [LinkedIn](https://linkedin.com/in/bilwasiva) or drop a message to my [email](mailto:bilwa496.senior.ml.scientist@gmail.com)
