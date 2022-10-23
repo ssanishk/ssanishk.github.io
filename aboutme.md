@@ -1,16 +1,21 @@
 ---
 layout: page
 title: About me
-subtitle: A simple & humble soul seeking the bliss of Infinite Knowledge & Serendipity!!!
+subtitle: >-
+  A simple & humble soul seeking the bliss of Infinite Knowledge &
+  Serendipity!!!
+published: true
 ---
 
-My name is Bilwasiva Basu Mallick.  I have done my Master's & Bachelor's in Computer Science. These following qualities define me:
+My name is Bilwasiva Basu Mallick.  
+I have done my Master's & Bachelor's in Computer Science. 
+These following qualities define me:
 
-- Working as an Applied Scientist at Amazon with 6+ YOE in AI/ML
+- Working as an Applied Scientist at Amazon with **6+ YOE** in AI/ML
 - Bachelor's & Master's in Computer Science Engineering.
 - AI-ML & DSA Enthusiast.
 - Competitive Coder & Tech Geek.
-- Interest in Deep Computer Vision, Advanced ML & Quantum Computing.
+- Strong tech acumen in Machine Learning, Deep Learning, Computer Vision, NLP, Advanced ML (Recommender systems, Graph Neural Networks, Reinforcement Learning).
 - Experience in Open Source Development, HLD/LLD System Design, Software Development.
 - I'm passionate about mentorship, creative writing, product development, business & finance.
 - I Love ML, Algorithms, Maths, Problem Solving & Sports.
@@ -24,4 +29,5 @@ What else do you need?
 
 Have a look at my portfolio and blogs/ Feel free to navigate through my technological & creative musings at [my blog](https://bilwasiva.wordpress.com/) and it will quench **all** your curiosities.
 
+### note for Recruiters & Engineering Managers-
 For any Senior/Lead Machine Learning/ Applied/ Research Scientist openings in your team, reach out to me in [LinkedIn](https://linkedin.com/in/bilwasiva) or drop a message to my [email](mailto:bilwa496.senior.ml.scientist@gmail.com)
