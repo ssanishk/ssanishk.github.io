@@ -1,72 +1,499 @@
----
-layout: page
-title: My website
-subtitle: This is where I will tell my friends way too much about me
-use-site-title: true
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Horn OK Please</title>
+<meta name="claude:search" content="3D driving game that doubles as the personal website of Anishkumar SS. Drive a black and yellow auto-rickshaw around a small Indian seaside town on a rainy night, pick up passengers, honk at cows, and stop at buildings and billboards that hold essays, projects and past jobs. A plain readable portfolio sits below the game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Anishkumar SS: builder, writer, solo traveller. Drive around town or just read.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1122;--up:#151d35;--line:#333e60;--text:#ece4d3;--dim:#aab3cd;--amber:#f0a830}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.6 Mukta,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Khand,"Arial Narrow",sans-serif;font-weight:600;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,4.8vw,60px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+b{font-weight:700}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 22px;border:1px solid #5a678f;border-radius:4px;background:rgb(11 17 34/.88);color:var(--text);font:500 17px/1.2 Mukta,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--text)}
+.btn.go{background:var(--amber);border-color:var(--amber);color:#12172a;font-weight:700}
+.btn.go:hover{background:#ffc25c;border-color:#ffc25c}
+[hidden]{display:none!important}
 
-<div class="posts-list">
-  {% for post in paginator.posts %}
-  <article class="post-preview">
-    <a href="{{ post.url | relative_url }}">
-	  <h2 class="post-title">{{ post.title }}</h2>
+#stage{position:relative;height:100vh;height:100svh;min-height:480px;max-height:1000px;background:var(--bg);overflow:hidden;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;outline-offset:-3px}
+.live #cv{touch-action:none;cursor:pointer}
+#bar{position:absolute;z-index:3;top:16px;left:16px;right:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+#bar .btn{min-height:44px;font-size:16px;padding:4px 16px}
+#hud{margin-right:auto;font-weight:500;font-size:17px;line-height:44px;padding:0 16px;border-radius:4px;background:rgb(11 17 34/.88);display:flex;gap:20px;font-variant-numeric:tabular-nums}
+#title{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:22px;padding:80px max(4vw,20px) clamp(28px,7vh,72px);pointer-events:none;background:linear-gradient(80deg,rgb(11 17 34/.94),rgb(11 17 34/.62) 34%,rgb(11 17 34/0) 60%)}
+#title a,#title button{pointer-events:auto}
+#title h1{font-size:clamp(76px,12vw,176px);line-height:.8;font-weight:700;color:var(--amber);max-width:4.4em}
+#card{max-width:460px;display:grid;gap:20px}
+#card p{font-size:20px;line-height:1.45;text-wrap:pretty}
+#card #how{font-size:16px;color:var(--dim)}
+#card div{display:flex;flex-wrap:wrap;gap:12px}
+#toast{position:absolute;z-index:2;left:50%;top:80px;transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100% - 32px));background:rgb(11 17 34/.88);border-radius:4px;padding:12px 22px;text-align:center;line-height:1.35;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+#toast b{display:block;font:600 25px/1.15 Khand,"Arial Narrow",sans-serif;color:var(--amber)}
+#open{position:absolute;z-index:3;left:50%;bottom:32px;transform:translateX(-50%);max-width:calc(100% - 130px)}
+#horn{position:absolute;z-index:3;right:18px;bottom:24px;width:72px;height:72px;border-radius:50%;padding:0}
 
-	  {% if post.subtitle %}
-	  <h3 class="post-subtitle">
-	    {{ post.subtitle }}
-	  </h3>
-	  {% endif %}
-    </a>
+dialog{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--up);color:var(--text);padding:0}
+dialog::backdrop{background:rgb(5 8 18/.7)}
+dialog .art{display:block;width:100%;height:min(190px,30vh)}
+dialog .in{padding:26px 28px 30px;display:grid;gap:12px}
+dialog h2{font-size:38px}
+dialog .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+dialog .fare{color:var(--amber);font-size:20px}
 
-    <p class="post-meta">
-      Posted on {{ post.date | date: site.date_format }}
-    </p>
-
-    <div class="post-entry-container">
-      {% if post.image %}
-      <div class="post-image">
-        <a href="{{ post.url | relative_url }}">
-          <img src="{{ post.image | relative_url }}">
-        </a>
-      </div>
-      {% endif %}
-      <div class="post-entry">
-        {{ post.excerpt | strip_html | xml_escape | truncatewords: site.excerpt_length }}
-        {% assign excerpt_word_count = post.excerpt | number_of_words %}
-        {% if post.content != post.excerpt or excerpt_word_count > site.excerpt_length %}
-          <a href="{{ post.url | relative_url }}" class="post-read-more">[Read&nbsp;More]</a>
-        {% endif %}
-      </div>
+section{padding:clamp(60px,8vw,112px) max(4vw,20px)}
+.wrap{max-width:1160px;margin:auto}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:20px 60px;align-items:start}
+.intro p{font-size:22px;line-height:1.5}
+#essays{padding-top:0}
+#essays ul{list-style:none;margin:36px 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:34px 24px}
+#essays li{color:var(--dim)}
+#essays li a{display:block;text-decoration:none;height:100%}
+#essays svg{display:block;width:100%;height:180px;border-radius:4px}
+#essays li b{display:block;font:600 27px/1.08 Khand,"Arial Narrow",sans-serif;color:var(--text);margin:16px 0 6px}
+#essays a:hover b{color:var(--amber)}
+#projects{background:var(--up)}
+#projects article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px 48px;align-items:center;margin-top:36px}
+#projects article svg{display:block;width:100%;aspect-ratio:400/180;border-radius:4px}
+#projects article div{display:grid;gap:10px;font-size:20px}
+#projects h3{font-size:44px}
+#projects article p:last-child,dialog p:has(>b:only-child){color:var(--amber)}
+#stops{list-style:none;margin:48px 0 0;padding:0}
+#stops>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:14px 48px;border-top:1px solid var(--line);padding:30px 0 34px}
+#stops h3{font-size:34px;margin-bottom:8px}
+#stops .when{color:var(--amber)}
+#stops ul{list-style:disc;margin:0;padding-left:20px;display:grid;align-content:start;gap:9px}
+#stops ul li::marker{color:var(--amber)}
+@media(max-width:760px){#stops>li{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--amber);color:#12172a;padding:clamp(52px,7vw,92px) max(4vw,20px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+footer h2{flex:1 1 380px}
+footer .btn{background:#12172a;border-color:#12172a}
+footer :focus-visible{outline-color:#12172a}
+@media(max-aspect-ratio:115/100){#title{background:linear-gradient(0deg,rgb(11 17 34/.96) 30%,rgb(11 17 34/.7) 50%,rgb(11 17 34/0) 68%)}}
+@media(max-width:560px){#hud{font-size:15px;gap:12px;padding:0 12px}#toast{top:124px}#bar{top:12px;left:12px;right:12px;gap:8px}#bar .btn{font-size:15px;padding:4px 11px}#title{gap:14px;padding-bottom:24px}#title h1{font-size:clamp(64px,23vw,96px)}#card{gap:14px}#card p{font-size:17px}#card .btn{font-size:16px;padding:4px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+  <canvas id="cv" tabindex="0" role="img" aria-label="A 3D town you drive around in an auto-rickshaw. Everything in it is also written out below the game."></canvas>
+  <div id="bar">
+    <div id="hud" hidden><span id="hFare"></span><span id="hStop"></span></div>
+    <button class="btn" id="wet" aria-pressed="true">Rain on</button>
+    <button class="btn" id="snd" aria-pressed="false">Sound off</button>
+    <a class="btn" href="#about" id="skip" hidden>Skip</a>
+  </div>
+  <div id="title">
+    <h1>Horn OK Please</h1>
+    <div id="card">
+      <p>I’m Anishkumar SS. I build things, write about them, and get happily lost in new places. Hop in and I’ll show you around.</p>
+      <div><button class="btn go" id="play">Start the auto</button><a class="btn" href="#about">Just read about me</a></div>
+      <p id="how">Drive with the arrow keys, or hold the mouse where you want to go. H for horn.</p>
     </div>
-
-    {% if post.tags.size > 0 %}
-    <div class="blog-tags">
-      Tags:
-      {% if site.link-tags %}
-      {% for tag in post.tags %}
-      <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-      {% endfor %}
-      {% else %}
-        {{ post.tags | join: ", " }}
-      {% endif %}
-    </div>
-    {% endif %}
-
-   </article>
-  {% endfor %}
+  </div>
+  <div id="toast" role="status"></div>
+  <button class="btn go" id="open" hidden>Stop here</button>
+  <button class="btn" id="horn" hidden>Horn</button>
 </div>
 
-{% if paginator.total_pages > 1 %}
-<ul class="pager main-pager">
-  {% if paginator.previous_page %}
-  <li class="previous">
-    <a href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer Posts</a>
-  </li>
-  {% endif %}
-  {% if paginator.next_page %}
-  <li class="next">
-    <a href="{{ paginator.next_page_path | relative_url }}">Older Posts &rarr;</a>
-  </li>
-  {% endif %}
-</ul>
-{% endif %}
+<section id="about"><div class="wrap">
+  <div class="intro"><h2>Where I’ve been</h2><p>I’m curious for a living. I’ve been a data engineer, I work with early-stage founders, and I’ve wandered through 17+ Indian states, mostly alone. I like working out how things work, then writing it down.</p></div>
+  <ol id="stops"></ol>
+</div></section>
+<section id="essays"><div class="wrap"><h2>What I write about</h2><ul id="list"></ul><p><a href="https://ssanishk.substack.com/archive"><b>Every essay is on Substack</b></a></p></div></section>
+<section id="projects"><div class="wrap"><h2>What I’m building</h2>
+  <article><svg viewBox="0 0 400 180" aria-hidden="true"><rect width="400" height="180" fill="#2b6a72"/><circle cx="200" cy="58" r="42" fill="#f0a830"/><path d="M200 82C166 62 174 36 189 36C196 36 200 43 200 47C200 43 204 36 211 36C226 36 234 62 200 82Z" fill="#c9553a"/><path d="M104 82H296V124Q296 166 250 166H150Q104 166 104 124Z" fill="#3d4570"/><path d="M118 98H282" stroke="#f1e7d2" stroke-width="4" stroke-dasharray="12 8"/></svg><div><h3>PocketKind</h3><p>Small amounts, big change. Give ₹200 to ₹500 straight to verified NGOs from the UPI app already on your phone.</p><p><b>In development</b></p></div></article>
+</div></section>
+<footer id="contact"><div class="wrap"><h2>Fancy a chai? Say hello.</h2><a class="btn" href="https://www.linkedin.com/in/anishkumarss">LinkedIn</a><a class="btn" href="https://ssanishk.substack.com">Substack</a><button class="btn" id="again">Drive around</button></div></footer>
+</main>
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i), INK = '#12172a', SUB = 'https://ssanishk.substack.com/p/';
+
+/* ---------- content: edit here to change the town ---------- */
+// Roads run east-west at z = -36, 0 and 36. A place sits on the north side of its road, at x.
+const ESSAYS = [
+  { x: -25, r: 36, t: 'The AI That Knows You', d: 'The race to build personal AI, and what happens when software starts deciding on our behalf.', u: 'the-ai-that-knows-you', c: ['#1b2444', '#f0a830', '#f1e7d2', '#1b2444'], a: 'M12 50Q60 4 108 50Q60 96 12 50z', b: 'M60 30a13 13 0 0 1 7 24l5 18H48l5-18a13 13 0 0 1 7-24z' },
+  { x: -48, r: 0, t: 'The Hidden Cost of Making Everything Easier', d: 'AI is saving us time. But what are we giving up in return?', u: 'the-hidden-cost-of-making-everything', c: ['#1f4a50', '#f1e7d2', '#1f4a50', '#c9553a'], a: 'M20 82V68H40V54H60V40H80V26H102V82z', b: 'M91 4a11 11 0 1 1-.1 0z' },
+  { x: -25, r: -36, t: 'When Intelligence Becomes Cheap', d: 'We spent generations learning to be smarter. Now that it’s cheap, what sets us apart?', u: 'when-intelligence-becomes-cheap', c: ['#7d3327', '#f1e7d2', '#f0a830', '#12172a'], a: 'M60 8a28 28 0 0 1 15 52v12H45V60A28 28 0 0 1 60 8z', b: 'M45 74h30v7H45zM50 83h20v7H50z' },
+  { x: 25, r: -36, t: 'The Billion Dollar Business of Teaching AI', d: 'The market for the human expertise that trains the models.', u: 'the-billion-dollar-business-of-teaching', c: ['#f0a830', '#f1e7d2', '#c9553a', '#1d4a45'], a: 'M60 32c-12-10-36-4-34 20c2 24 18 38 34 31c16 7 32-7 34-31c2-24-22-30-34-20z', b: 'M60 30c0-13 8-21 21-21c0 13-8 21-21 21z' },
+  { x: 25, r: 36, t: 'AI 2.0: Era of Discovery', d: 'The first wave of AI made humans faster. The next may expand what we can discover at all.', u: 'ai-20-era-of-discovery', c: ['#1d4a45', '#f0a830', '#12172a', '#f1e7d2'], a: 'M54 58L38 92h9L60 66L73 92h9L66 56z', b: 'M20 60L78 24L90 45L31 78z' },
+  { x: 25, r: 0, t: 'Your ARR Is Not My ARR', d: 'Never judge a gym in January. On startup numbers, and how many of them last.', u: 'your-arr-is-not-my-arr', c: ['#3d4570', '#f1e7d2', '#3d4570', '#c9553a'], a: 'M12 35h14v30H12zM94 35h14v30H94zM40 44h40v12H40z', b: 'M26 24h14v52H26zM80 24h14v52H80z' }
+];
+const JOBS = [
+  { id: 'dvc', x: 48, r: 0, t: 'Dallas Venture Capital', role: 'Investment Associate, Hyderabad', w: 'May 2025 to now', d: 'I work with early-stage software founders on product, growth, hiring and raising money.', pts: [
+    'Worked on seven investments in 18 months, helping find companies, negotiate terms and close, across B2B software and AI infrastructure.',
+    'Studied around 150 companies in depth: their product, technology, finances and how they sell.',
+    'Active on three portfolio boards, helping founders with product roadmap, hiring, partnerships and customer introductions.',
+    'Help founders raise their next round, from the pitch deck to investor introductions, and prepare for a sale when the time comes.',
+    'Automated the team’s reporting, CRM updates and news digests with Claude, Make.com, Granola and Affinity.',
+    'Spoke or judged at five or more startup events, and published articles on the areas I follow.'] },
+  { id: 'isb', x: 48, r: -36, t: 'Indian School of Business', role: 'PGP, Strategy & Leadership and Finance', w: 'Apr 2024 to Apr 2025', d: 'Strategy, leadership and finance. I also ran placements for 800+ students, with 17 brilliant coordinators.', pts: [
+    'Silver Medal and Exemplary Leader award, given to the top 2% of the class for academics, sport, competitions and leadership.',
+    'Elected Placement Coordinator by 560+ students.',
+    'Ran placements end to end for 800+ students with a team of 17 coordinators.'] },
+  { id: 'intuit', x: 11, r: -36, t: 'Intuit', role: 'Data Engineer, then Data Engineer 2, Bengaluru', w: 'Aug 2021 to Apr 2024', d: 'Data engineer. Founding engineer of a tool that helps people find the right data, and holder of three US patents from my time there.', pts: [
+    'Worked on the data lake behind products used by around 100 million customers.',
+    'Founding engineer of a data discovery product that made queries 40% more efficient and halved analyst escalations.',
+    'Built a data lineage product that shows where data comes from and where it goes, cutting costs along the way.',
+    'Led personal-data compliance across 20+ teams.',
+    'Earned three US patents: duplicate table detection, access control and augmented search.',
+    'Promoted in 1.5 years, and twice named Quarterly Superstar, an award for the top 5% of engineers.'] },
+  { id: 'flipkart', x: 48, r: 36, t: 'Flipkart', role: 'Associate Business Analyst Intern', w: 'Jan 2021 to Jun 2021', d: 'Analyst intern. Helped bring 500+ sellers on board across 34 warehouses.', pts: [
+    'Brought 500+ sellers on board across 34 warehouses with a team of ten.',
+    'Raised activity among dormant sellers by 24%.'] },
+  { id: 'bits', x: -48, r: -36, t: 'BITS Pilani', role: 'B.E. (Hons) Computer Science', w: 'Jul 2017 to May 2021', d: 'Computer science by day, Model UN by night. I was Vice President of BITS MUN for its largest edition.', pts: [
+    'Vice President of BITS MUN, running its largest edition with 250+ delegates.',
+    'Election Commissioner for the Student Union, one of three chosen from 1,200.',
+    'BITS Merit Scholarship, for the top 10% of students.'] }
+];
+// Shown on the page below the game only; these have no building in town.
+const MORE = [{ t: 'CFA Institute', role: 'Level 3 candidate', w: 'Alongside work', pts: ['Cleared Levels 1 and 2, both on the first attempt.'] }];
+const OTHER = [
+  { id: 'pocket', x: 11, r: 0, t: 'PocketKind', p: 0 },
+  { id: 'patent', x: -11, r: 0, t: 'Patent office', d: 'Three US patents from my Intuit years: spotting duplicate tables, controlling who can see what, and search that understands more than keywords.', c: '#8a4a44' },
+  { id: 'chai', x: -11, r: 36, t: 'Chai stall', d: 'The best conversations start here. Tell me what you’re making, reading or wondering about.', c: '#c9553a', links: 1 },
+  { id: 'bus', x: -48, r: 36, t: 'Bus stand', d: '17+ Indian states and 5+ countries so far, mostly solo. I go for the food and stay for the people.', c: '#2b6a72' },
+  { id: 'plot', x: 11, r: 36, t: 'Empty plot', d: 'Reserved for the next idea. The digger has been here before, and it will be back.', c: '#f0a830' }
+];
+const PLACES = [...ESSAYS.map((e, i) => ({ ...e, id: 'essay' + i, e: i })), ...JOBS, ...OTHER];
+const RIDERS = [
+  { x: 17, r: 36, to: 'chai', c: '#c9553a', q: 'Bhaiya, one chai before anything else.', a: 'Extra ginger. Correct decision.' },
+  { x: -36, r: 36, to: 'essay1', c: '#3d4570', q: 'Everything is so easy now. Why am I bored?', a: 'Right. I’m taking the stairs today.' },
+  { x: 36, r: 0, to: 'pocket', c: '#f0a830', q: 'I have ₹200 and I want it to do some good.', a: 'Done, and I didn’t need a new app.' },
+  { x: -16, r: 0, to: 'essay2', c: '#2b6a72', q: 'If machines are clever now, what should I be?', a: 'Ooh. I’ll read this twice.' },
+  { x: 0, r: -36, to: 'patent', c: '#8a4a44', q: 'Somebody here invents things. Take me there!', a: 'Three! I counted.' },
+  { x: 40, r: -36, to: 'bits', c: '#1d4a45', q: 'Take me to the big clock. I’m late for class.', a: 'Four years late, but still.' }
+];
+
+/* ---------- the readable page ---------- */
+const label = (e, cls = '') => `<svg class="${cls}" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" style="background:${e.c[0]}" aria-hidden="true"><circle cx="120" cy="55" r="52" fill="${e.c[1]}"/><g transform="translate(69 12) scale(.85)"><path d="${e.a}" fill="${e.c[2]}"/><path d="${e.b}" fill="${e.c[3]}"/></g></svg>`;
+$('list').innerHTML = ESSAYS.map((e) => `<li><a href="${SUB + e.u}">${label(e)}<b>${e.t}</b>${e.d}</a></li>`).join('');
+$('stops').innerHTML = [...JOBS, ...MORE].map((j) => `<li><div><h3>${j.t}</h3><p>${j.role}</p><p class="when">${j.w}</p></div><ul>${j.pts.map((q) => `<li>${q}</li>`).join('')}</ul></li>`).join('');
+
+/* ---------- state ---------- */
+const fresh = () => ({ x: 0, z: 37, h: -Math.PI / 2, s: 0, vx: 0, vz: 0, rider: -1, done: [], seen: [], here: -1, left: true });
+let g = fresh(), mode = 'title', t = 0, last = 0;
+const keys = {}, still = matchMedia('(prefers-reduced-motion: reduce)');
+let toastT = 0;
+const toast = (b, s, ms = 4200) => { $('toast').innerHTML = `<b>${b}</b>${s}`; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), ms); };
+const hud = () => { $('hFare').textContent = `Fares ${g.done.length}/${RIDERS.length}`; $('hStop').textContent = `Stops ${g.seen.length}/${PLACES.length}`; };
+
+/* ---------- rain ---------- */
+let raining = !still.matches;
+try { const v = localStorage.getItem('rain'); if (v) raining = v === 'on'; } catch {}
+const showRain = () => { $('wet').textContent = raining ? 'Rain on' : 'Rain off'; $('wet').setAttribute('aria-pressed', raining); };
+$('wet').onclick = () => { raining = !raining; showRain(); try { localStorage.setItem('rain', raining ? 'on' : 'off'); } catch {} };
+showRain();
+
+/* ---------- sound ---------- */
+let ac = null, loud = false, eng = null;
+const peep = (f, at, d) => { const o = ac.createOscillator(), v = ac.createGain(), n = ac.currentTime + at; o.type = 'square'; o.frequency.value = f; v.gain.setValueAtTime(.05, n); v.gain.setValueAtTime(.05, n + d - .02); v.gain.linearRampToValueAtTime(0, n + d); o.connect(v).connect(ac.destination); o.start(n); o.stop(n + d); };
+const chime = () => { if (loud) [523, 659, 784].forEach((f, i) => peep(f, i * .09, .12)); };
+$('snd').onclick = () => {
+  loud = !loud;
+  try {
+    ac = ac || new AudioContext(); ac.resume();
+    if (!eng) { const o = ac.createOscillator(), v = ac.createGain(), f = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 38; f.type = 'lowpass'; f.frequency.value = 260; v.gain.value = 0; o.connect(f).connect(v).connect(ac.destination); o.start(); eng = { o, v }; }
+  } catch { loud = false; }
+  $('snd').textContent = loud ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', loud);
+  if (loud) chime(); else if (eng) eng.v.gain.value = 0;
+};
+
+/* ---------- cards ---------- */
+const dlg = $('dlg');
+const show = (html) => { mode = 'card'; $('toast').classList.remove('on'); hold = null; Object.keys(keys).forEach((k) => (keys[k] = false)); dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelector('[data-do]').focus(); };
+dlg.addEventListener('close', () => { if (mode === 'card') { mode = 'play'; last = 0; $('cv').focus({ preventScroll: true }); } });
+dlg.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; dlg.close(); if (b.dataset.do === 'site') { mode = 'rest'; $('about').scrollIntoView(); } });
+const LINKS = '<a class="btn" href="https://www.linkedin.com/in/anishkumarss" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://ssanishk.substack.com" target="_blank" rel="noopener">Substack</a>';
+const visit = (i, fare) => {
+  const p = PLACES[i]; if (!g.seen.includes(i)) g.seen.push(i); hud(); paintRings(); $('open').hidden = true;
+  let art = `<svg class="art" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="120" fill="${p.c || '#2b6a72'}"/><circle cx="318" cy="38" r="22" fill="#f1e7d2"/><path d="M0 120V84H46V60H92V92H132V48H186V78H232V64H280V96H330V74H400V120Z" fill="#12172a"/><path d="M150 110V96Q152 80 170 80H204Q216 82 221 100V110Z" fill="#59628c"/><path d="M148 92Q150 76 170 76H206Q217 78 221 92Z" fill="#f0a830"/><circle cx="163" cy="112" r="7" fill="#f1e7d2"/><circle cx="212" cy="112" r="7" fill="#f1e7d2"/></svg>`, body = `<p>${p.d || ''}</p>`, extra = '';
+  if (p.e !== undefined) { art = label(p, 'art'); extra = `<a class="btn" href="${SUB + p.u}" target="_blank" rel="noopener">Read the essay</a>`; }
+  if (p.p !== undefined) { const a = document.querySelectorAll('#projects article')[p.p], s = a.querySelector('svg').cloneNode(true); s.setAttribute('class', 'art'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); art = s.outerHTML; body = a.querySelector('div').innerHTML.replace(/<h3>.*?<\/h3>/, ''); }
+  if (p.w) body = `<p><b>${p.w}</b></p>` + body;
+  if (p.links) extra = LINKS;
+  show(`${art}<div class="in">${fare ? `<p class="fare">“${fare}”</p>` : ''}<h2 id="dT">${p.t}</h2>${body}<div class="row"><button class="btn go" data-do="close">Drive on</button>${extra}</div></div>`);
+};
+const finale = () => show(`<div class="in"><h2 id="dT">Meter’s off. Everyone’s home.</h2><p>You dropped all six passengers and stopped at ${g.seen.length} of ${PLACES.length} places. The town is yours now, so wander as long as you like.</p><p>If anything here made you curious, I’d love to hear from you.</p><div class="row"><button class="btn go" data-do="close">Keep driving</button>${LINKS}<button class="btn" data-do="site">See the full site</button></div></div>`);
+
+/* ---------- 3D ---------- */
+let R = null, paintRings = () => {}, hold = null;
+const build = () => {
+  const T = THREE, cv = $('cv');
+  const ren = new T.WebGLRenderer({ canvas: cv, antialias: true });
+  ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(); scene.background = new T.Color('#0b1122'); scene.fog = new T.Fog('#0b1122', 46, 118);
+  const cam = new T.PerspectiveCamera(38, 1, 1, 400);
+  scene.add(new T.HemisphereLight('#a9b8ea', '#3a3a58', .8));
+  const sun = new T.DirectionalLight('#b4c4ff', .42); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 44, bottom: -44, near: 1, far: 130 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .05;
+  scene.add(sun, sun.target);
+
+  // every still object is merged into one mesh with a colour per corner, so a phone can draw it
+  const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), C = new T.Color();
+  const GLOW = { '#ffe28a': '#ffb956', '#bfe9f5': '#ffd08a', '#ffe9a8': '#ffc676', '#7a5a7e': '#d98f45', '#fff3c4': '#fff3c4', '#e02f2f': '#ff3a2a' }, hsl = {};
+  const batch = (raw) => {
+    const A = [[], [], []], L = [[], [], []];
+    const geom = ([P, N, K]) => { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); b.setAttribute('color', new T.Float32BufferAttribute(K, 3)); return b; };
+    const put = (geo, col, x, y, z, ry = 0, rx = 0, rz = 0) => {
+      M.compose(new T.Vector3(x, y, z), Q.setFromEuler(E.set(rx, ry, rz)), new T.Vector3(1, 1, 1));
+      const f = geo.index ? geo.toNonIndexed() : geo; f.applyMatrix4(M); f.computeVertexNormals(); const [P, N, K] = GLOW[col] ? L : A; C.set(GLOW[col] || col); if (!raw && !GLOW[col]) { C.getHSL(hsl); C.setHSL(hsl.h, hsl.s * .85, hsl.l * .86); }
+      const p = f.attributes.position.array, n = f.attributes.normal.array;
+      for (let i = 0; i < p.length; i += 3) { P.push(p[i], p[i + 1], p[i + 2]); N.push(n[i], n[i + 1], n[i + 2]); K.push(C.r, C.g, C.b); }
+    };
+    return {
+      box: (x, y, z, w, h, d, col, ry) => put(new T.BoxGeometry(w, h, d), col, x, y + h / 2, z, ry),
+      cyl: (x, y, z, r, h, col, r2 = r, n = 12) => put(new T.CylinderGeometry(r2, r, h, n), col, x, y + h / 2, z),
+      ball: (x, y, z, r, col) => put(new T.SphereGeometry(r, 12, 9), col, x, y, z),
+      dome: (x, y, z, r, col) => put(new T.SphereGeometry(r, 14, 7, 0, 6.3, 0, 1.58), col, x, y, z),
+      roof: (x, y, z, w, h, d, col) => { const q = new T.CylinderGeometry(.01, .7072, 1, 4, 1); q.rotateY(Math.PI / 4); q.scale(w, h, d); put(q, col, x, y + h / 2, z); },
+      wheel: (x, y, z, r, w, col) => put(new T.CylinderGeometry(r, r, w, 14), col, x, y, z, 0, 0, Math.PI / 2),
+      flat: (x, y, z, w, d, col, ry = 0) => put(new T.BoxGeometry(w, .04, d), col, x, y, z, ry),
+      put,
+      mesh: (o = {}) => { const m = new T.Mesh(geom(A), new T.MeshPhongMaterial({ vertexColors: true, shininess: 8, specular: '#0c1020', ...o })); m.castShadow = m.receiveShadow = true; return m; },
+      glow: (o = {}) => new T.Mesh(geom(L), new T.MeshBasicMaterial({ vertexColors: true, ...o }))
+    };
+  };
+  const WET = { blending: T.AdditiveBlending, depthTest: false, depthWrite: false, side: T.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: T.EqualStencilFunc };
+  const picture = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const x = new T.CanvasTexture(c); x.anisotropy = 4; return x; };
+  const board = (x, y, z, w, h, paint, parent = scene) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: picture(Math.round(w * 64), Math.round(h * 64), paint) })); m.position.set(x, y, z); parent.add(m); if (parent === scene) { const q = new T.Mesh(m.geometry, new T.MeshBasicMaterial({ map: m.material.map, color: '#4a4a4a', ...WET })); q.position.set(x, -y, z); q.scale.y = -1; q.renderOrder = -2; scene.add(q); } return m; };
+  const words = (s, bg, fg) => (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; let px = h * .72; do { c.font = `700 ${px}px "Khand",sans-serif`; px -= 2; } while (c.measureText(s).width > w * .9); c.fillText(s, w / 2, h * .55); };
+
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const s = batch(), road = batch(true), walls = [];
+  const solid = (x, z, w, d) => walls.push([x, z, w / 2, d / 2]);
+  const HUES = ['#7a4438', '#8a6a3c', '#3d4570', '#5a5f78', '#2f5f62', '#74504a', '#4f6a86', '#8b8577'];
+
+  // land and roads
+  s.box(0, -3, -1, 138, 2.96, 116, '#4c5470'); s.box(0, -3.4, -1, 144, 2.6, 122, '#a6adc2');
+  [-36, 0, 36].forEach((r) => { s.flat(0, .0, r, 126, 13, '#646c88'); s.flat(r, .0, 0, 13, 98, '#646c88'); });
+  [-36, 0, 36].forEach((r) => { road.flat(0, .04, r, 124, 9, '#1d2337'); road.flat(r, .04, 0, 9, 90, '#1d2337'); });
+  for (let k = -58; k <= 58; k += 5) [-36, 0, 36].forEach((r) => { if (Math.min(...[-36, 0, 36].map((q) => Math.abs(k - q))) > 6) { s.flat(k, .075, r, 2.2, .28, '#a6adc2'); if (Math.abs(k) < 44) s.flat(r, .075, k, .28, 2.2, '#a6adc2'); } });
+  [-36, 0, 36].forEach((a) => [-36, 0, 36].forEach((b) => { for (let i = -3; i <= 3; i++) { s.flat(a + i * 1.2, .075, b + 5.6, .6, 1.7, '#a6adc2'); s.flat(a + 5.6, .075, b + i * 1.2, 1.7, .6, '#a6adc2'); } }));
+
+  // scenery
+  const palm = (x, z, h = 5 + rnd() * 2) => { s.cyl(x, 0, z, .28, h, '#9a6a45', .18, 7); for (let i = 0; i < 7; i++) { const a = i * .9 + rnd(); s.put(new T.BoxGeometry(.55, .1, 2.6), i % 2 ? '#1f8a4c' : '#2fa35c', x + Math.sin(a) * 1.15, h - .15, z + Math.cos(a) * 1.15, a, .42); } s.ball(x + .25, h - .3, z + .2, .22, '#6b4a2d'); solid(x, z, .7, .7); };
+  const tree = (x, z) => { const h = 1.6 + rnd(); s.cyl(x, 0, z, .3, h, '#8a5a3b', .22, 7); s.ball(x, h + 1.1, z, 1.6, '#2b8f52'); s.ball(x + .9, h + .7, z + .4, 1.05, '#3aa863'); s.ball(x - .8, h + .8, z - .2, 1.1, '#23804a'); solid(x, z, .5, .5); };
+  const house = (x, z, w = 6, d = 5.5, h = 3 + Math.floor(rnd() * 2) * 1.5) => {
+    const col = pick(HUES); s.box(x, 0, z, w, h, d, col); s.box(x, h, z, w + .4, .3, d + .4, '#f1e7d2');
+    for (let i = 0; i < 2; i++) s.box(x - w / 4 + i * w / 2, h - 1.7, z + d / 2, 1.1, 1.1, .14, rnd() > .4 ? '#ffe28a' : '#141a2e');
+    s.box(x, 0, z + d / 2, 1.1, 1.9, .16, '#7d4a2a'); if (rnd() > .4) s.cyl(x + w / 4, h + .3, z - 1, .7, 1.1, '#2a2433'); if (rnd() > .5) { s.box(x - w / 4, h + .3, z, .1, 1.3, .1, INK); s.box(x + .6, h + .3, z, .1, 1.3, .1, INK); [0, 1, 2].forEach((i) => s.box(x - w / 4 + .4 + i * .7, h + .8, z, .5, .7, .05, pick(HUES))); }
+    solid(x, z, w, d);
+  };
+  [-23, 13].forEach((z) => { [-55, -47, -26, -18, -10, 10, 18, 26, 47, 55].forEach((x) => (rnd() > .25 ? house(x, z + (rnd() - .5) * 2) : tree(x, z))); });
+  house(-11, -47, 8, 7, 5);
+  for (let x = -62; x <= 62; x += 7) { if (x < -16 || x > 24) palm(x + rnd() * 3, 48.5 + rnd() * 4); if (Math.abs(x) > 5) tree(x + rnd() * 2, -55 + rnd() * 2); }
+  for (let z = -46; z <= 42; z += 9) [-65, 65].forEach((x) => palm(x, z + rnd() * 4));
+  [[-29.6, -13], [-4.6, -17], [4.6, -17], [30, -14], [-29.6, 23], [30, 22], [29.6, -49], [-29.6, -49]].forEach(([x, z]) => tree(x, z));
+
+  // power lines over the crossings
+  [0, 36, -36].forEach((r) => { [7.2, 7.6, 8].forEach((h, n) => { for (let i = 0; i < 10; i++) { const y = (q) => h - Math.sin(q / 10 * Math.PI) * (.7 + n * .25), a = y(i), b = y(i + 1); s.put(new T.BoxGeometry(1.44, .05, .05), '#0c0f1a', -6.3 + i * 1.4, (a + b) / 2, r - 7 + n * .3, 0, 0, Math.atan2(b - a, 1.4)); } }); [-7, 7].forEach((x) => { s.cyl(x, 0, r - 7, .14, 8.4, '#3a3240'); s.box(x, 7.5, r - 6.7, .14, .14, 1.4, '#3a3240'); solid(x, r - 7, .5, .5); }); });
+
+  // the places
+  const sign = (x, y, z, w, h, txt, bg, fg = '#f1e7d2') => { s.box(x, y - h / 2 - .15, z - .14, w + .3, h + .3, .22, INK); board(x, y, z, w, h, words(txt, bg, fg)); };
+  const shop = (p, col, roof, txt) => { const x = p.x, z = p.r - 11; s.box(x, 0, z, 9, 5.4, 7, col); s.roof(x, 5.4, z, 10.4, 2.6, 8.4, roof); for (let i = 0; i < 9; i++) s.put(new T.BoxGeometry(1, .16, 2.4), i % 2 ? '#f1e7d2' : roof, x - 4 + i, 3, z + 4.4, 0, .35); s.box(x - 2, 0, z + 3.5, 4, 2.5, .2, '#ffe9a8'); s.box(x + 2.6, 0, z + 3.5, 1.7, 2.6, .24, '#7d4a2a'); sign(x, 4.4, z + 3.75, 7.6, 1.5, txt, INK, '#f0a830'); solid(x, z, 9, 7.6); };
+  const MAKE = {
+    bits: (x, z) => { s.box(x, 0, z, 15, 4.2, 7, '#f6e2b8'); s.box(x, 4.2, z, 15.6, .5, 7.6, '#c8553d'); for (let i = 0; i < 6; i++) if (i < 2 || i > 3) s.box(x - 6 + i * 2.4, 0, z + 3.5, 1.1, 3, .2, '#7a5a7e'); s.box(x, 0, z + .8, 3.6, 12, 3.6, '#e9a24b'); s.box(x, 12, z + .8, 4.4, .6, 4.4, '#c8553d'); s.roof(x, 12.6, z + .8, 4, 3.2, 4, '#c8553d'); board(x, 10, z + 2.63, 2.8, 2.8, (c, w) => { c.fillStyle = '#e9a24b'; c.fillRect(0, 0, w, w); c.fillStyle = '#f1e7d2'; c.beginPath(); c.arc(w / 2, w / 2, w * .47, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = w * .06; c.stroke(); c.beginPath(); c.moveTo(w / 2, w * .2); c.lineTo(w / 2, w / 2); c.lineTo(w * .7, w * .6); c.stroke(); }); sign(x, 5.6, z + 3.9, 8.4, 1.6, 'BITS Pilani', '#1f4f8f'); solid(x, z, 15, 7.4); },
+    intuit: (x, z) => { [[-3, 9, '#2a6fb8'], [3, 12.5, '#1d4f91']].forEach(([o, h, c]) => { s.box(x + o, 0, z, 5.8, h, 7, c); s.box(x + o, h, z, 6.1, .4, 7.3, '#f1e7d2'); for (let y = 3.6; y < h - 1; y += 1.7) for (let i = -1; i < 2; i++) s.box(x + o + i * 1.7, y, z + 3.5, 1.1, 1, .12, rnd() > .3 ? '#bfe9f5' : '#ffe28a'); }); sign(x, 2.4, z + 3.9, 6.4, 1.7, 'Intuit', '#1d4a45'); solid(x, z, 12, 7.4); },
+    isb: (x, z) => { s.box(x, 0, z, 16, .8, 8.6, '#e8d6b4'); s.box(x, .8, z - .8, 14, 5, 6, '#3f9f86'); for (let i = 0; i < 7; i++) s.cyl(x - 6.3 + i * 2.1, .8, z + 3, .38, 4.6, '#f1e7d2'); s.box(x, 5.4, z, 15.4, .8, 8, '#f1e7d2'); s.dome(x, 6.2, z, 3.4, '#f0a830'); s.cyl(x, 9.4, z, .12, 1.8, INK); sign(x, 6.6, z + 4.15, 5.2, 1.5, 'ISB', '#3d4570'); solid(x, z, 16, 8.6); },
+    dvc: (x, z) => { s.box(x, 0, z, 11, 7.4, 7, '#c8553d'); s.box(x, 7.4, z, 11.6, .5, 7.6, '#f1e7d2'); for (let i = 0; i < 4; i++) { s.box(x - 3.9 + i * 2.6, 4.6, z + 3.5, 1.6, 1.8, .14, '#bfe9f5'); if (i !== 1 && i !== 2) s.box(x - 3.9 + i * 2.6, .9, z + 3.5, 1.6, 1.8, .14, '#bfe9f5'); } s.box(x, 0, z + 3.5, 2.2, 2.8, .2, INK); s.box(x, 2.9, z + 4.3, 4, .3, 2, '#f0a830'); s.cyl(x - 4, 7.9, z, .8, 1.3, '#2a2433'); sign(x, 3.95, z + 3.75, 7.4, 1.1, 'Dallas Venture Capital', '#12172a'); solid(x, z, 11, 7.4); },
+    flipkart: (x, z) => { s.box(x, 0, z, 14, 5.6, 7.4, '#f0a830'); s.box(x, 5.6, z, 14.6, .5, 8, '#2a6fb8'); [-4, 0, 4].forEach((o) => { s.box(x + o, 0, z + 3.7, 2.9, 3, .15, '#2a6fb8'); [.6, 1.3, 2].forEach((y) => s.box(x + o, y, z + 3.8, 2.9, .1, .1, '#f1e7d2')); }); [[-5.6, 5.4], [-4.6, 5.6], [5.4, 5.3]].forEach(([a, b], i) => s.box(x + a, 0, z + b, 1.1, 1.1, 1.1, i % 2 ? '#b57a45' : '#c98d55', i)); s.box(x - 5.4, 1.1, z + 5.4, .9, .9, .9, '#d29a60', .4); sign(x, 4.5, z + 3.9, 6.4, 1.4, 'Flipkart', '#2a6fb8', '#f0a830'); solid(x, z, 14, 8); },
+    chai: (x, z) => { s.box(x, 0, z + 1, 7, 1.6, 2.4, '#c9553a'); s.box(x, 1.6, z + 1, 7.4, .2, 2.8, '#f1e7d2'); [-3.4, 3.4].forEach((o) => { s.cyl(x + o, 0, z + 2, .13, 5, '#7d4a2a'); s.cyl(x + o, 0, z - 2, .13, 5, '#7d4a2a'); }); for (let i = 0; i < 8; i++) s.put(new T.BoxGeometry(1, .16, 5.6), i % 2 ? '#f1e7d2' : '#c9553a', x - 3.5 + i, 5.1, z, 0, .1); s.cyl(x - 1.8, 1.8, z + 1, .55, .9, '#c9c3d3', .42); s.ball(x - 1.8, 2.8, z + 1, .3, '#c9c3d3'); [0, .6, 1.2, 1.8].forEach((o) => s.cyl(x + .4 + o, 1.8, z + 1.4, .17, .42, '#c97a3d')); s.cyl(x + .3, 0, z - .8, .5, 1.6, '#f1e7d2'); s.ball(x + .3, 2, z - .8, .5, '#b57a52'); [[-6, 3], [6, 2.6]].forEach(([a, b]) => { s.box(x + a, .7, z + b, 2.6, .2, .9, '#7d4a2a'); s.box(x + a - 1, 0, z + b, .2, .7, .7, '#7d4a2a'); s.box(x + a + 1, 0, z + b, .2, .7, .7, '#7d4a2a'); solid(x + a, z + b, 2.6, 1); }); sign(x, 4.4, z + 2.95, 5.6, 1.2, 'Chai stall', '#1d4a45', '#f0a830'); solid(x, z, 7.4, 5); },
+    bus: (x, z) => { s.box(x, 4.6, z, 13, .4, 6, '#8a4a44'); [-6, 0, 6].forEach((o) => s.cyl(x + o, 0, z - 2, .2, 4.6, '#f1e7d2')); s.box(x, .8, z - 1.6, 9, .25, 1.2, '#7d4a2a'); s.box(x - 1.4, .7, z + 1.5, 8.6, 3.1, 2.8, '#2b6a72'); s.box(x - 1.4, 3.8, z + 1.5, 8.2, .3, 2.6, '#f1e7d2'); for (let i = 0; i < 5; i++) s.box(x - 4.6 + i * 1.55, 2.1, z + 2.9, 1.15, 1.1, .08, '#12172a'); s.box(x - 1.4, 1.4, z + 2.92, 8.6, .35, .06, '#f0a830'); [-4, 1.4].forEach((o) => { s.put(new T.CylinderGeometry(.65, .65, .4, 14), '#221c2e', x + o, .65, z + 2.9, 0, Math.PI / 2); }); [[4.6, '#c9553a'], [5.5, '#3d4570']].forEach(([o, c]) => s.box(x + o, 0, z + 1, .75, 1.1, .5, c)); sign(x, 5.9, z + 2.6, 7.2, 1.6, 'Bus stand', '#3d4570'); solid(x, z, 13, 6); },
+    plot: (x, z) => { s.flat(x, .03, z, 12, 9, '#c98d55'); for (let i = 0; i < 7; i++) if (i < 2 || i > 4) s.box(x - 5.4 + i * 1.8, 0, z + 4.4, 1.5, 1.2, .16, i % 2 ? '#f1e7d2' : '#c9553a'); s.cyl(x - 3.4, 0, z - 1, 2, 1.7, '#b57a45', .1, 9); const q = x + 1.8; s.box(q, .3, z, 3.4, .8, 2.2, '#2a2433'); s.box(q, 1.1, z, 2.8, 1.5, 2, '#f0a830'); s.box(q + .5, 2.6, z, 1.4, 1.2, 1.7, '#bfe9f5'); s.put(new T.BoxGeometry(3.4, .5, .5), '#f0a830', q - 2.2, 3, z, 0, 0, -.6); s.put(new T.BoxGeometry(2.6, .4, .4), '#e0ad00', q - 4.1, 2.8, z, 0, 0, .9); s.box(q - 4.9, 1, z, 1, .9, 1.2, '#2a2433'); sign(x + 1, 5.4, z - 3.4, 7.4, 1.6, 'Next idea goes here', '#1d4a45', '#f0a830'); [-2, 4].forEach((o) => s.cyl(x + o, 0, z - 3.6, .14, 5, '#7d4a2a')); solid(x, z, 12, 8.4); }
+  };
+  JOBS.concat(OTHER).forEach((p) => { if (MAKE[p.id]) MAKE[p.id](p.x, p.r - 11); });
+  house(-25, -11, 8, 6, 4.5); shop(OTHER[0], '#7cc4e8', '#3d4570', 'PocketKind'); shop(OTHER[1], '#8a4a44', '#1d4a45', 'Patent office');
+  ESSAYS.forEach((e) => { const z = e.r - 9; [-4, 4].forEach((o) => s.cyl(e.x + o, 0, z, .24, 4, '#5a5068')); s.box(e.x, 2.9, z - .15, 12, 6.7, .4, INK); solid(e.x, z, 9, 1.2);
+    board(e.x, 6.25, z + .1, 11.4, 6.1, (c, w, h) => {
+      c.fillStyle = e.c[0]; c.fillRect(0, 0, w, h); c.fillStyle = e.c[1]; c.beginPath(); c.arc(w * .235, h * .5, h * .4, 0, 7); c.fill();
+      c.save(); c.translate(w * .235 - 60 * h * .0068, h * .5 - 50 * h * .0068); c.scale(h * .0068, h * .0068); c.fillStyle = e.c[2]; c.fill(new Path2D(e.a)); c.fillStyle = e.c[3]; c.fill(new Path2D(e.b)); c.restore();
+      c.fillStyle = e.c[0] === '#f0a830' ? INK : '#f1e7d2'; let px = h * .2, L;
+      do { px -= 2; c.font = `700 ${px}px "Khand",sans-serif`; L = ['']; e.t.split(' ').forEach((q) => { const n = (L[L.length - 1] + ' ' + q).trim(); if (c.measureText(n).width < w * .5) L[L.length - 1] = n; else L.push(q); }); } while (L.length * px > h * .82 || L.some((q) => c.measureText(q).width > w * .5));
+      c.textBaseline = 'middle'; L.forEach((q, i) => c.fillText(q, w * .47, h * .52 + (i - (L.length - 1) / 2) * px)); });
+  });
+  // street lamps
+  const soft = picture(128, 128, (c) => { const q = c.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.35, 'rgba(255,255,255,.42)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 128, 128); });
+  const poolG = new T.PlaneGeometry(1, 1); poolG.rotateX(-Math.PI / 2);
+  const pool = (x, z, d, col, y = .11) => { const m = new T.Mesh(poolG, new T.MeshBasicMaterial({ map: soft, color: col, blending: T.AdditiveBlending, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.scale.set(d, 1, d); scene.add(m); return m; };
+  const halo = (x, y, z, d) => { const m = new T.Sprite(new T.SpriteMaterial({ map: soft, color: '#7a4516', blending: T.AdditiveBlending, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.scale.set(d, d, 1); scene.add(m); };
+  const lamp = (x, z, dx, dz) => { s.cyl(x, 0, z, .13, 7, '#2c3248', .09, 7); s.box(x + dx * .9, 6.9, z + dz * .9, dx ? 2 : .12, .12, dz ? 2 : .12, '#2c3248'); s.box(x + dx * 1.7, 6.72, z + dz * 1.7, .8, .16, .8, '#ffe28a'); solid(x, z, .4, .4); pool(x + dx * 2, z + dz * 2, 17, '#8a5a26'); halo(x + dx * 1.7, 6.7, z + dz * 1.7, 4.4); };
+  [-36, 0, 36].forEach((r) => { [-55, -44, -26, -8, 8, 26, 46, 55].forEach((x) => lamp(x, r + 6.1, 0, -1)); [-18, 18].forEach((z) => lamp(r + 5.6, z, -1, 0)); });
+  PLACES.forEach((p) => pool(p.x, p.r - 6, 13, p.e === undefined ? '#6e4a22' : '#3d4a63'));
+  RIDERS.forEach((p) => pool(p.x, p.r + 5.7, 6, '#7c86a8', .13));
+  const rm = road.mesh({ specular: '#4a5a86', shininess: 46, stencilWrite: true, stencilRef: 1, stencilZPass: T.ReplaceStencilOp }); rm.renderOrder = -3; rm.castShadow = false;
+  const gl = s.glow(), wet = new T.Mesh(gl.geometry, new T.MeshBasicMaterial({ vertexColors: true, color: '#555555', ...WET })); wet.scale.y = -1; wet.renderOrder = -2;
+  scene.add(rm, wet, s.mesh(), gl);
+
+  // stop markers on the road
+  const ringG = new T.RingGeometry(2.3, 2.9, 28); ringG.rotateX(-Math.PI / 2);
+  const rings = PLACES.map((p) => { const m = new T.Mesh(ringG, new T.MeshBasicMaterial({ color: '#f0a830' })); m.position.set(p.x, .12, p.r - 1.6); scene.add(m); return m; });
+  paintRings = () => rings.forEach((m, i) => m.material.color.set(g.seen.includes(i) ? '#4a5273' : '#f0a830'));
+
+  // the auto, facing +z
+  const auto = new T.Group(), body = new T.Group(), a = batch(true);
+  a.box(0, .55, -.5, 2.1, .9, 2.5, '#1b1d26'); a.box(0, .55, 1.15, 1.6, .85, .9, '#1b1d26'); a.box(0, .5, 1.75, .9, .75, .5, '#282b37');
+  a.box(0, .42, 0, 2.2, .16, 3.2, '#2a2433'); a.box(0, 2.75, -.35, 2.15, .28, 3, '#f0a830'); a.box(0, 3.03, -.4, 1.8, .16, 2.5, '#ffb93d');
+  a.box(0, 1.45, -1.68, 2.1, 1.35, .14, '#f0a830'); [-.98, .98].forEach((x) => { a.box(x, 1.4, 1.08, .12, 1.4, .12, '#2a2433'); a.box(x, 1.4, -.45, .1, 1.4, .12, '#2a2433'); a.box(x, 1.45, -1.3, .1, .5, .7, '#f0a830'); });
+  a.put(new T.BoxGeometry(1.8, 1.05, .06), '#c9eef7', 0, 2.05, 1.2, 0, -.16); a.box(0, 1.4, -1.2, 1.7, .4, .7, '#8e2f24'); a.box(0, 1.8, -1.5, 1.7, .75, .2, '#8e2f24');
+  a.ball(0, 1.12, 2, .26, '#fff3c4'); a.cyl(0, 1.4, .25, .34, .75, '#c9a227', .28); a.ball(0, 2.4, .25, .28, '#b57a52'); a.box(0, 2.55, .22, .5, .16, .5, '#12172a');
+  [-.7, .7].forEach((x) => a.ball(x, .85, -1.78, .12, '#e02f2f')); body.add(a.mesh(), a.glow());
+  const back = board(0, 1.72, -1.77, 1.9, .55, words('Horn OK Please', '#f0a830', '#b01f1f'), body); back.rotation.y = Math.PI;
+  auto.add(body);
+  const wheels = [[-.95, -1], [.95, -1], [0, 1.55]].map(([x, z]) => { const w = batch(); w.wheel(0, 0, 0, .46, .3, '#221c2e'); w.wheel(0, 0, 0, .2, .34, '#c9c3d3'); w.box(0, -.4, 0, .33, .8, .1, '#5a5068'); const m = w.mesh(); m.position.set(x, .46, z); auto.add(m); return m; });
+  scene.add(auto);
+  const beam = new T.SpotLight('#ffe2a6', 2.6, 44, .5, .8, 1.1); beam.position.set(0, 1.9, 1.8); beam.target.position.set(0, .2, 13); auto.add(beam, beam.target);
+  const throwL = pool(0, 9.6, 1, '#a88a55', .14); throwL.scale.set(8.5, 1, 17); auto.add(throwL);
+  const flare = new T.Sprite(new T.SpriteMaterial({ map: soft, color: '#c9a566', blending: T.AdditiveBlending, transparent: true, depthWrite: false })); flare.scale.set(2.6, 2.6, 1); flare.position.set(0, 1.12, 2.2); auto.add(flare);
+  const DROPS = 420, rp = new Float32Array(DROPS * 6), drops = Array.from({ length: DROPS }, () => [Math.random() * 60, Math.random() * 26, Math.random() * 60]);
+  const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(rp, 3)); const rain = new T.LineSegments(rg, new T.LineBasicMaterial({ color: '#9db0e0', transparent: true, opacity: .32 })); rain.frustumCulled = false; scene.add(rain);
+  const person = (col) => { const p = batch(); p.cyl(0, 0, 0, .42, 1.15, col, .3); p.ball(0, 1.5, 0, .36, '#b57a52'); p.dome(0, 1.56, -.03, .38, INK); return p.mesh(); };
+  const seat = RIDERS.map((r) => { const m = person(r.c); m.scale.setScalar(.72); m.position.set(0, 1.5, -.95); m.visible = false; body.add(m); return m; });
+  const folk = RIDERS.map((r) => { const m = person(r.c); m.scale.setScalar(1.35); m.position.set(r.x, 0, r.r + 5.7); scene.add(m); return m; });
+
+  // guide arrow and horn bubble
+  const arrow = new T.Mesh(new T.ConeGeometry(.55, 1.5, 4), new T.MeshBasicMaterial({ color: '#c9553a' })); arrow.geometry.rotateX(Math.PI / 2); scene.add(arrow);
+  const bubble = new T.Sprite(new T.SpriteMaterial({ map: picture(320, 128, (c, w, h) => { c.fillStyle = '#f1e7d2'; c.beginPath(); c.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7); c.fill(); c.fillStyle = '#b01f1f'; c.font = '700 66px "Khand",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Peep peep!', w / 2, h * .55); }), depthTest: false })); bubble.scale.set(5, 2, 1); bubble.visible = false; scene.add(bubble);
+
+  // cows, and things to knock over
+  const cows = [[-14, 1.5, 1.2], [36, 17, .2], [-36, -19, 3], [17, -35, 1.7]].map(([x, z, h], i) => { const c = batch(), col = ['#f1e7d2', '#b57a45', '#f1e7d2', '#d8c3a5'][i]; c.box(0, .9, 0, 1.2, 1.15, 2.3, col); c.box(0, 1.5, 1.5, .75, .8, .9, col); c.box(0, 1.45, 1.98, .6, .42, .16, '#f3b1a4'); if (!(i % 2)) { c.box(.3, 1.2, -.3, .66, .6, .8, '#4b3a45'); c.box(-.35, 1.4, .5, .55, .68, .6, '#4b3a45'); } [-.4, .4].forEach((q) => { c.box(q, 0, .8, .26, .95, .28, col); c.box(q, 0, -.8, .26, .95, .28, col); c.cyl(q * .8, 2.25, 1.4, .09, .45, '#8a7560', .02); }); const m = c.mesh(); m.position.set(x, 0, z); m.rotation.y = h; scene.add(m); return { m, x, z, h, go: 0 }; });
+  const pot = (() => { const p = batch(); p.cyl(0, 0, 0, .34, .7, '#d9623f', .48); p.ball(0, .95, 0, .45, '#2fa35c'); return p.mesh(); })(), cone = (() => { const p = batch(); p.box(0, 0, 0, .9, .1, .9, '#c9553a'); p.cyl(0, .1, 0, .36, 1, '#c9553a', .06); p.cyl(0, .42, 0, .27, .25, '#f1e7d2', .2); return p.mesh(); })(), crate = (() => { const p = batch(); p.box(0, 0, 0, .9, .8, .9, '#c98d55'); p.box(0, .3, 0, .95, .14, .95, '#8a5a3b'); return p.mesh(); })();
+  const junk = []; [[5, 31.2, cone], [7, 31.2, cone], [9, 31.2, cone], [13, 31.2, cone], [15, 31.2, cone], [-15.5, 31.5, pot], [-7, 31.5, pot], [-29.5, -5.6, pot], [-20.5, -5.6, pot], [15.6, -5.6, pot], [6.6, -5.4, pot], [42, 31.2, crate], [43, 31, crate], [42.5, 32.2, crate], [54, 31.4, crate], [-6, -5.4, crate], [44, -41.4, pot], [52, -41.4, pot], [-42, -41, pot], [-54, -41, pot], [-3, -20, crate], [2, -18, crate], [33, 14, cone], [39, 20, cone]].forEach(([x, z, m]) => { const q = m.clone(); q.position.set(x, 0, z); scene.add(q); junk.push({ m: q, x, z, y: 0, vx: 0, vz: 0, vy: 0, w: 0 }); });
+
+  /* ---------- driving ---------- */
+  const ray = new T.Raycaster(), ground = new T.Plane(new T.Vector3(0, 1, 0), 0), hit = new T.Vector3();
+  const toGround = (px, py) => { ray.setFromCamera({ x: px * 2 - 1, y: 1 - py * 2 }, cam); return ray.ray.intersectPlane(ground, hit); };
+  const spot = (id) => PLACES.find((p) => p.id === id);
+  let roll = 0, bump = 0, peepT = 0, tip = 0;
+  const honk = () => { peepT = .9; if (loud) { peep(415, 0, .13); peep(415, .19, .22); peep(523, 0, .13); peep(523, .19, .22); } cows.forEach((c) => { const d = Math.hypot(c.x - g.x, c.z - g.z); if (d < 15) { c.go = 1.7; const side = Math.abs(c.z - Math.round(c.z / 36) * 36) < 6; c.h = side ? (c.z % 36 > 0 || c.z > g.z ? 0 : Math.PI) : (c.x > g.x ? Math.PI / 2 : -Math.PI / 2); } }); };
+  const step = (dt) => {
+    t += dt;
+    let dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), dz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), want = Math.hypot(dx, dz) ? 1 : 0;
+    if (!want && hold && toGround(hold[0], hold[1])) { dx = hit.x - g.x; dz = hit.z - g.z; const d = Math.hypot(dx, dz); want = d < 2.2 ? 0 : Math.min(1, d / 9); }
+    if (want) {
+      let diff = Math.atan2(dx, dz) - g.h; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      const turn = Math.sign(diff) * Math.min(Math.abs(diff), 4.2 * dt * Math.min(1, .45 + Math.abs(g.s) / 9)); g.h += turn;
+      roll += (Math.max(-.16, Math.min(.16, turn / dt * g.s * .004)) - roll) * Math.min(1, dt * 8);
+      g.s += ((Math.abs(diff) > 1.5 ? 4.5 : 16 * want) - g.s) * Math.min(1, dt * 1.9);
+    } else { g.s *= Math.exp(-dt * 2.6); roll *= Math.exp(-dt * 8); if (g.s < .05) g.s = 0; }
+    const k = Math.min(1, dt * 7); g.vx += (Math.sin(g.h) * g.s - g.vx) * k; g.vz += (Math.cos(g.h) * g.s - g.vz) * k;
+    g.x += g.vx * dt; g.z += g.vz * dt; bump = Math.max(0, bump - dt);
+    const rr = 1.35;
+    walls.forEach(([x, z, w, d]) => {
+      const nx = Math.max(x - w, Math.min(x + w, g.x)), nz = Math.max(z - d, Math.min(z + d, g.z)); let ox = g.x - nx, oz = g.z - nz, l = Math.hypot(ox, oz);
+      if (l >= rr) return;
+      if (l < .001) { const px = w - Math.abs(g.x - x), pz = d - Math.abs(g.z - z); if (px < pz) { ox = Math.sign(g.x - x) || 1; oz = 0; g.x = x + ox * (w + rr); } else { oz = Math.sign(g.z - z) || 1; ox = 0; g.z = z + oz * (d + rr); } }
+      else { ox /= l; oz /= l; g.x = nx + ox * rr; g.z = nz + oz * rr; }
+      const into = g.vx * ox + g.vz * oz; if (into < 0) { g.vx -= into * ox; g.vz -= into * oz; if (into < -5 && !bump) { bump = .3; g.s *= .45; } else g.s *= Math.exp(-dt * 2.2); }
+    });
+    g.x = Math.max(-63, Math.min(63, g.x)); g.z = Math.max(-51, Math.min(47, g.z));
+    cows.forEach((c) => {
+      if (c.go > 0) { c.go -= dt; c.x += Math.sin(c.h) * 4.4 * dt; c.z += Math.cos(c.h) * 4.4 * dt; walls.forEach(([x, z, w, d]) => { if (Math.abs(c.x - x) < w + 1.2 && Math.abs(c.z - z) < d + 1.2) { c.x -= Math.sin(c.h) * 4.4 * dt; c.z -= Math.cos(c.h) * 4.4 * dt; c.go = 0; } }); }
+      const ox = g.x - c.x, oz = g.z - c.z, l = Math.hypot(ox, oz) || 1; if (l < 2.7) { g.x = c.x + ox / l * 2.7; g.z = c.z + oz / l * 2.7; g.s *= .85; if (t > tip) { tip = t + 9; toast('Moo.', 'It has right of way. Try the horn.', 2600); } }
+    });
+    junk.forEach((j) => {
+      const ox = j.x - g.x, oz = j.z - g.z, l = Math.hypot(ox, oz) || 1, v = Math.hypot(g.vx, g.vz);
+      if (l < 1.75 && j.y < 1.6 && v > .8) { j.vx = ox / l * v * .75 + g.vx * .5; j.vz = oz / l * v * .75 + g.vz * .5; j.vy = 3 + v * .32; j.w = 4 + v * .5; }
+      if (j.vy || j.y > 0 || Math.abs(j.vx) + Math.abs(j.vz) > .1) { j.vy -= 20 * dt; j.y += j.vy * dt; j.x += j.vx * dt; j.z += j.vz * dt; if (j.y <= 0) { j.y = 0; j.vy = j.vy < -3 ? -j.vy * .4 : 0; const f = Math.exp(-dt * 6); j.vx *= f; j.vz *= f; j.w *= f; } j.m.rotation.x += j.w * dt; j.m.position.set(j.x, j.y + Math.abs(Math.sin(j.m.rotation.x)) * .35, j.z); }
+    });
+    // passengers and stops
+    if (g.rider < 0) RIDERS.forEach((r, i) => { if (g.rider < 0 && !g.done.includes(i) && Math.hypot(g.x - r.x, g.z - r.r - 4) < 4.2 && g.s < 13) { g.rider = i; chime(); toast(`“${r.q}”`, `Follow the arrow to ${spot(r.to).t}`, 5200); } });
+    let now = -1; PLACES.forEach((p, i) => { if (Math.hypot(g.x - p.x, g.z - p.r + 1.6) < 4.4) now = i; });
+    if (now !== g.here) { g.here = now; $('open').hidden = now < 0; if (now > -1) $('open').textContent = PLACES[now].e !== undefined ? 'Read this one' : `Stop at ${PLACES[now].t}`; }
+    if (now > -1 && g.rider > -1 && PLACES[now].id === RIDERS[g.rider].to) { const r = RIDERS[g.rider]; g.done.push(g.rider); g.rider = -1; g.s *= .2; hud(); chime(); visit(now, r.a); if (g.done.length === RIDERS.length) g.left = 'finale'; }
+    else if (g.left === 'finale' && now < 0) { g.left = true; finale(); }
+    if (eng) { eng.v.gain.value = loud ? .02 + g.s * .0016 : 0; eng.o.frequency.value = 38 + g.s * 4.5; }
+  };
+
+  const eye = new T.Vector3(), aim = new T.Vector3(); let snap = true;
+  const draw = (dt) => {
+    const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, w < 700 ? 1.75 : 2); if (!w) return;
+    if (cv.width !== Math.floor(w * d) || cv.height !== Math.floor(h * d)) { ren.setPixelRatio(d); ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); snap = true; }
+    const j = still.matches ? 0 : 1;
+    auto.position.set(g.x, 0, g.z); auto.rotation.y = g.h; body.rotation.z = roll; body.position.y = Math.sin(t * 31) * .018 * j + (bump ? Math.sin(bump * 21) * .12 : 0); wheels.forEach((m, i) => { m.rotation.x += g.s * dt / .46; });
+    seat.forEach((m, i) => (m.visible = i === g.rider));
+    folk.forEach((m, i) => { m.visible = !g.done.includes(i) && i !== g.rider; m.position.y = Math.abs(Math.sin(t * 4 + i)) * .35 * j; m.rotation.y = Math.atan2(g.x - m.position.x, g.z - m.position.z); });
+    cows.forEach((c) => { c.m.position.set(c.x, c.go > 0 ? Math.abs(Math.sin(t * 14)) * .16 : 0, c.z); c.m.rotation.y = c.h; });
+    let to = null; if (g.rider > -1) { const p = spot(RIDERS[g.rider].to); to = [p.x, p.r - 1.6]; } else { let b = 1e9; RIDERS.forEach((r, i) => { const q = Math.hypot(r.x - g.x, r.r - g.z); if (!g.done.includes(i) && q < b) { b = q; to = [r.x, r.r + 4]; } }); }
+    arrow.visible = !!to && mode !== 'title'; if (to) { arrow.position.set(g.x, 4.7 + Math.sin(t * 5) * .18 * j, g.z); arrow.rotation.y = Math.atan2(to[0] - g.x, to[1] - g.z); arrow.material.color.set(g.rider > -1 ? '#c9553a' : '#ffffff'); }
+    peepT = Math.max(0, peepT - dt); bubble.visible = peepT > 0; bubble.position.set(g.x + 2.6, 6.2, g.z);
+    rings.forEach((m, i) => m.scale.setScalar(1 + (i === g.here ? .12 : Math.sin(t * 3 + i) * .04 * j)));
+    const tall = cam.aspect < 1 ? 1.45 : 1.12, f = snap ? 1 : 1 - Math.exp(-dt * 4.5);
+    if (mode === 'title') { const q = still.matches ? .5 : .5 + Math.sin(t * .22) * .3; const wide = cam.aspect > 1.15, o = wide ? 4.6 : 0; eye.set(g.x + Math.sin(q) * 16 * tall, 5.4 * tall, g.z + Math.cos(q) * 16 * tall); aim.set(g.x - Math.cos(q) * o, wide ? 2.6 : -2.2, g.z + Math.sin(q) * o); }
+    else { eye.set(g.x + g.vx * .22 + 5 * tall, 20 * tall, g.z + g.vz * .22 + 20.5 * tall); aim.set(g.x + g.vx * .22, 1.6, g.z + g.vz * .22 - 3.4); }
+    cam.position.lerp(eye, f); look.lerp(aim, f); cam.lookAt(look); snap = false;
+    rain.visible = raining; if (rain.visible) { const wrap = (v, c) => c - 30 + ((v - c + 30) % 60 + 60) % 60; drops.forEach((q, i) => { q[1] -= 30 * dt; if (q[1] < 0) q[1] += 26; const x = wrap(q[0], g.x), z = wrap(q[2], g.z + 4), k = i * 6; rp[k] = x; rp[k + 1] = q[1]; rp[k + 2] = z; rp[k + 3] = x + .07; rp[k + 4] = q[1] + .85; rp[k + 5] = z; }); rg.attributes.position.needsUpdate = true; }
+    sun.target.position.set(g.x, 0, g.z - 4); sun.position.set(g.x - 20, 42, g.z + 22);
+    ren.render(scene, cam);
+  };
+  const look = new T.Vector3();
+  return { step, draw, honk, cows };
+};
+
+/* ---------- input ---------- */
+const MAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down' };
+addEventListener('keydown', (e) => {
+  if (mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (MAP[e.key]) { e.preventDefault(); keys[MAP[e.key]] = true; return; }
+  if (e.target.closest('button,a')) return;
+  if (e.key === 'h' || e.key === 'H' || e.key === ' ') { e.preventDefault(); if (!e.repeat) R.honk(); }
+  if ((e.key === 'Enter' || e.key === 'e' || e.key === 'E') && g.here > -1) { e.preventDefault(); visit(g.here); }
+});
+addEventListener('keyup', (e) => { if (MAP[e.key]) keys[MAP[e.key]] = false; });
+addEventListener('blur', () => { hold = null; Object.keys(keys).forEach((k) => (keys[k] = false)); });
+const where = (e) => { const b = $('cv').getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
+$('cv').addEventListener('pointerdown', (e) => { if (mode === 'rest') { mode = 'play'; last = 0; } if (mode !== 'play') return; hold = where(e); try { $('cv').setPointerCapture(e.pointerId); } catch {} });
+$('cv').addEventListener('pointermove', (e) => { if (hold) hold = where(e); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => $('cv').addEventListener(n, () => (hold = null)));
+$('cv').addEventListener('contextmenu', (e) => e.preventDefault());
+$('open').onclick = () => { if (g.here > -1) visit(g.here); };
+$('horn').onclick = () => R && R.honk();
+if (matchMedia('(pointer: coarse)').matches) $('how').textContent = 'Touch and hold where you want to go.';
+
+const start = () => {
+  if (!R) return;
+  const first = mode === 'title'; mode = 'play'; last = 0; $('stage').classList.add('live'); $('title').hidden = true; $('hud').hidden = $('skip').hidden = $('horn').hidden = false; hud();
+  $('stage').scrollIntoView(); $('cv').focus({ preventScroll: true });
+  if (first) toast('Six people need a ride', 'Follow the arrow, or ignore it and explore.', 5200);
+};
+$('play').onclick = start; $('again').onclick = start;
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && mode === 'play') { mode = 'rest'; hold = null; if (eng) eng.v.gain.value = 0; } else if (e.isIntersecting && mode === 'rest') { mode = 'play'; last = 0; } }, { threshold: .35 }).observe($('stage'));
+let onScreen = true; new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe($('stage'));
+
+const loop = (n) => {
+  requestAnimationFrame(loop); if (!onScreen) { last = 0; return; }
+  const dt = last ? Math.min(.05, (n - last) / 1000) : .016; last = n;
+  if (mode === 'play') { R.step(dt / 2); if (mode === 'play') R.step(dt / 2); } else if (mode === 'title') t += dt;
+  R.draw(dt);
+};
+const boot = async (d) => {
+  await Promise.race([Promise.all([document.fonts.load('700 40px Khand')]), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+  try { R = build(); } catch (e) { console.error(e); $('how').textContent = 'This browser can’t show the 3D town, but everything in it is written out below.'; $('play').hidden = true; return; }
+  if (d && d.g) { g = { ...fresh(), ...d.g }; paintRings(); start(); }
+  requestAnimationFrame(loop);
+  // test hook, only on a local copy
+  if (location.hostname === 'localhost') window.dd = { get g() { return g; }, get mode() { return mode; }, keys, R, PLACES, RIDERS, tick: (n) => { for (let i = 0; i < n && mode === 'play'; i++) R.step(1 / 120); }, hold: (v) => (hold = v) };
+};
+window.claude?.hot?.snapshot(() => (mode === 'title' ? {} : { g }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
