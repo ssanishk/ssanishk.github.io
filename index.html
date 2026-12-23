@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Horn OK Please</title>
-<meta name="claude:search" content="3D driving game that doubles as the personal website of Anishkumar SS. Drive a black and yellow auto-rickshaw around a small Indian seaside town on a rainy night, pick up passengers, honk at cows, and stop at buildings and billboards that hold essays, projects and past jobs. A plain readable portfolio sits below the game.">
+<meta name="claude:search" content="3D driving game that doubles as the personal website of Anishkumar SS. Drive a black and yellow auto-rickshaw around a small Indian seaside town, by day or by night, pick up passengers, honk at cows, and stop at buildings and billboards that hold essays, projects and past jobs. A plain readable portfolio sits below the game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Anishkumar SS: builder, writer, solo traveller. Drive around town or just read.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
@@ -31,6 +31,10 @@ b{font-weight:700}
 #bar .btn{min-height:44px;font-size:16px;padding:4px 16px}
 #hud{margin-right:auto;font-weight:500;font-size:17px;line-height:44px;padding:0 16px;border-radius:4px;background:rgb(11 17 34/.88);display:flex;gap:20px;font-variant-numeric:tabular-nums}
 #title{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:22px;padding:80px max(4vw,20px) clamp(28px,7vh,72px);pointer-events:none;background:linear-gradient(80deg,rgb(11 17 34/.94),rgb(11 17 34/.62) 34%,rgb(11 17 34/0) 60%)}
+#plate{display:grid;gap:22px}
+.day #title{background:none;padding-bottom:28px;padding-left:max(2.4vw,12px);padding-right:max(2.4vw,12px)}
+.day #plate{background:var(--bg);border-radius:6px;padding:30px 32px 26px}
+.day #title h1{font-size:clamp(70px,9vw,132px)}
 #title a,#title button{pointer-events:auto}
 #title h1{font-size:clamp(76px,12vw,176px);line-height:.8;font-weight:700;color:var(--amber);max-width:4.4em}
 #card{max-width:460px;display:grid;gap:20px}
@@ -55,7 +59,6 @@ section{padding:clamp(60px,8vw,112px) max(4vw,20px)}
 .wrap{max-width:1160px;margin:auto}
 .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:20px 60px;align-items:start}
 .intro p{font-size:22px;line-height:1.5}
-#essays{padding-top:0}
 #essays ul{list-style:none;margin:36px 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:34px 24px}
 #essays li{color:var(--dim)}
 #essays li a{display:block;text-decoration:none;height:100%}
@@ -73,7 +76,18 @@ section{padding:clamp(60px,8vw,112px) max(4vw,20px)}
 #stops h3{font-size:34px;margin-bottom:8px}
 #stops .when{color:var(--amber)}
 #stops ul{list-style:disc;margin:0;padding-left:20px;display:grid;align-content:start;gap:9px}
-#stops ul li::marker{color:var(--amber)}
+#stops ul li::marker,#edu ul li::marker{color:var(--amber)}
+#education{padding-top:0}
+#edu,#boxes{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:36px 44px}
+#edu h3{font-size:28px;margin-bottom:6px}
+#edu .when,#boxes .when{color:var(--amber)}
+#edu ul{list-style:disc;margin:14px 0 0;padding-left:20px;display:grid;gap:7px;color:var(--dim)}
+#patents{background:var(--up)}
+#boxes{gap:20px}
+#boxes li{display:flex;flex-direction:column;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:26px 26px 28px}
+#boxes h3{font-size:32px}
+#boxes a{margin-top:auto;padding-top:8px;font-weight:700}
+#boxes a:hover{color:var(--amber)}
 @media(max-width:760px){#stops>li{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--amber);color:#12172a;padding:clamp(52px,7vw,92px) max(4vw,20px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -81,7 +95,7 @@ footer h2{flex:1 1 380px}
 footer .btn{background:#12172a;border-color:#12172a}
 footer :focus-visible{outline-color:#12172a}
 @media(max-aspect-ratio:115/100){#title{background:linear-gradient(0deg,rgb(11 17 34/.96) 30%,rgb(11 17 34/.7) 50%,rgb(11 17 34/0) 68%)}}
-@media(max-width:560px){#hud{font-size:15px;gap:12px;padding:0 12px}#toast{top:124px}#bar{top:12px;left:12px;right:12px;gap:8px}#bar .btn{font-size:15px;padding:4px 11px}#title{gap:14px;padding-bottom:24px}#title h1{font-size:clamp(64px,23vw,96px)}#card{gap:14px}#card p{font-size:17px}#card .btn{font-size:16px;padding:4px 14px}}
+@media(max-width:560px){#hud{font-size:15px;gap:12px;padding:0 12px}#toast{top:124px}#bar{top:12px;left:12px;right:12px;gap:8px}#bar .btn{font-size:15px;padding:4px 11px}#title{padding-bottom:24px}#plate{gap:14px}.day #title{padding-bottom:12px}.day #plate{padding:20px 18px 18px}#title h1,.day #title h1{font-size:clamp(60px,20vw,88px)}#card{gap:14px}#card p{font-size:17px}#card .btn{font-size:16px;padding:4px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
 </style>
 </head>
@@ -91,26 +105,32 @@ footer :focus-visible{outline-color:#12172a}
   <canvas id="cv" tabindex="0" role="img" aria-label="A 3D town you drive around in an auto-rickshaw. Everything in it is also written out below the game."></canvas>
   <div id="bar">
     <div id="hud" hidden><span id="hFare"></span><span id="hStop"></span></div>
+    <button class="btn" id="sky" aria-label="Time of day: day">Day</button>
     <button class="btn" id="wet" aria-pressed="true">Rain on</button>
     <button class="btn" id="snd" aria-pressed="false">Sound off</button>
     <a class="btn" href="#about" id="skip" hidden>Skip</a>
   </div>
-  <div id="title">
+  <div id="title"><div id="plate">
     <h1>Horn OK Please</h1>
     <div id="card">
       <p>I’m Anishkumar SS. I build things, write about them, and get happily lost in new places. Hop in and I’ll show you around.</p>
       <div><button class="btn go" id="play">Start the auto</button><a class="btn" href="#about">Just read about me</a></div>
       <p id="how">Drive with the arrow keys, or hold the mouse where you want to go. H for horn.</p>
     </div>
-  </div>
+  </div></div>
   <div id="toast" role="status"></div>
   <button class="btn go" id="open" hidden>Stop here</button>
   <button class="btn" id="horn" hidden>Horn</button>
 </div>
 
 <section id="about"><div class="wrap">
-  <div class="intro"><h2>Where I’ve been</h2><p>I’m curious for a living. I’ve been a data engineer, I work with early-stage founders, and I’ve wandered through 17+ Indian states, mostly alone. I like working out how things work, then writing it down.</p></div>
+  <div class="intro"><h2>Where I’ve worked</h2><p>I’m curious for a living. I’ve been a data engineer, I work with early-stage founders, and I’ve wandered through 17+ Indian states, mostly alone. I like working out how things work, then writing it down.</p></div>
   <ol id="stops"></ol>
+</div></section>
+<section id="education"><div class="wrap"><h2>Where I’ve studied</h2><ul id="edu"></ul></div></section>
+<section id="patents"><div class="wrap">
+  <div class="intro"><h2>What I’ve invented</h2><p>At Intuit I worked on a store of data so large that finding, trusting and protecting it were problems of their own. These three ideas came out of that, each invented with a small team.</p></div>
+  <ul id="boxes"></ul>
 </div></section>
 <section id="essays"><div class="wrap"><h2>What I write about</h2><ul id="list"></ul><p><a href="https://ssanishk.substack.com/archive"><b>Every essay is on Substack</b></a></p></div></section>
 <section id="projects"><div class="wrap"><h2>What I’m building</h2>
@@ -143,30 +163,35 @@ const JOBS = [
     'Help founders raise their next round, from the pitch deck to investor introductions, and prepare for a sale when the time comes.',
     'Automated the team’s reporting, CRM updates and news digests with Claude, Make.com, Granola and Affinity.',
     'Spoke or judged at five or more startup events, and published articles on the areas I follow.'] },
-  { id: 'isb', x: 48, r: -36, t: 'Indian School of Business', role: 'PGP, Strategy & Leadership and Finance', w: 'Apr 2024 to Apr 2025', d: 'Strategy, leadership and finance. I also ran placements for 800+ students, with 17 brilliant coordinators.', pts: [
+  { id: 'isb', edu: 1, x: 48, r: -36, t: 'Indian School of Business', role: 'PGP, Strategy & Leadership and Finance', w: 'Apr 2024 to Apr 2025', d: 'Strategy, leadership and finance. I also ran placements for 800+ students, with 17 brilliant coordinators.', pts: [
     'Silver Medal and Exemplary Leader award, given to the top 2% of the class for academics, sport, competitions and leadership.',
     'Elected Placement Coordinator by 560+ students.',
     'Ran placements end to end for 800+ students with a team of 17 coordinators.'] },
-  { id: 'intuit', x: 11, r: -36, t: 'Intuit', role: 'Data Engineer, then Data Engineer 2, Bengaluru', w: 'Aug 2021 to Apr 2024', d: 'Data engineer. Founding engineer of a tool that helps people find the right data, and holder of three US patents from my time there.', pts: [
+  { id: 'intuit', x: 11, r: -36, t: 'Intuit', role: 'Data Engineer, then Data Engineer 2, Bengaluru', w: 'Aug 2021 to Apr 2024', d: 'Data engineer. Founding engineer of a tool that helps people find the right data, and co-inventor on three patent filings.', pts: [
     'Worked on the data lake behind products used by around 100 million customers.',
     'Founding engineer of a data discovery product that made queries 40% more efficient and halved analyst escalations.',
     'Built a data lineage product that shows where data comes from and where it goes, cutting costs along the way.',
     'Led personal-data compliance across 20+ teams.',
-    'Earned three US patents: duplicate table detection, access control and augmented search.',
+    'Co-invented three ideas that Intuit filed as US patents, two of them granted so far. More on those below.',
     'Promoted in 1.5 years, and twice named Quarterly Superstar, an award for the top 5% of engineers.'] },
   { id: 'flipkart', x: 48, r: 36, t: 'Flipkart', role: 'Associate Business Analyst Intern', w: 'Jan 2021 to Jun 2021', d: 'Analyst intern. Helped bring 500+ sellers on board across 34 warehouses.', pts: [
     'Brought 500+ sellers on board across 34 warehouses with a team of ten.',
     'Raised activity among dormant sellers by 24%.'] },
-  { id: 'bits', x: -48, r: -36, t: 'BITS Pilani', role: 'B.E. (Hons) Computer Science', w: 'Jul 2017 to May 2021', d: 'Computer science by day, Model UN by night. I was Vice President of BITS MUN for its largest edition.', pts: [
+  { id: 'bits', edu: 1, x: -48, r: -36, t: 'BITS Pilani', role: 'B.E. (Hons) Computer Science', w: 'Jul 2017 to May 2021', d: 'Computer science by day, Model UN by night. I was Vice President of BITS MUN for its largest edition.', pts: [
     'Vice President of BITS MUN, running its largest edition with 250+ delegates.',
     'Election Commissioner for the Student Union, one of three chosen from 1,200.',
     'BITS Merit Scholarship, for the top 10% of students.'] }
+];
+const PATENTS = [
+  { t: 'Finding the master copy', st: 'Granted January 2023', no: 'US 11,556,566', u: 'US11556566B1', d: 'A big company can have hundreds of thousands of data tables, and many are near-copies of each other. This compares them, groups the lookalikes and points to the master table in each group, so people know which one to trust.' },
+  { t: 'Access only to what you use', st: 'Granted August 2024', no: 'US 12,069,063', u: 'US12069063B1', d: 'People often keep access to far more data than they need. This looks at what each role really opens, adds what similar roles use, and flags the rest so that access can be taken away.' },
+  { t: 'Search that gets what you mean', st: 'Application published July 2025, pending', no: 'US 2025/0245249', u: 'US20250245249A1', d: 'Searching for data by exact words misses a lot. This matches both the words and the meaning of a search, then ranks the results by how relevant and how popular they are.' }
 ];
 // Shown on the page below the game only; these have no building in town.
 const MORE = [{ t: 'CFA Institute', role: 'Level 3 candidate', w: 'Alongside work', pts: ['Cleared Levels 1 and 2, both on the first attempt.'] }];
 const OTHER = [
   { id: 'pocket', x: 11, r: 0, t: 'PocketKind', p: 0 },
-  { id: 'patent', x: -11, r: 0, t: 'Patent office', d: 'Three US patents from my Intuit years: spotting duplicate tables, controlling who can see what, and search that understands more than keywords.', c: '#8a4a44' },
+  { id: 'patent', x: -11, r: 0, t: 'Patent office', d: 'Three inventions from my Intuit years: finding the master copy among duplicate tables, trimming access people don’t need, and search that understands meaning. Two are granted US patents and one is pending.', more: 1, c: '#8a4a44' },
   { id: 'chai', x: -11, r: 36, t: 'Chai stall', d: 'The best conversations start here. Tell me what you’re making, reading or wondering about.', c: '#c9553a', links: 1 },
   { id: 'bus', x: -48, r: 36, t: 'Bus stand', d: '17+ Indian states and 5+ countries so far, mostly solo. I go for the food and stay for the people.', c: '#2b6a72' },
   { id: 'plot', x: 11, r: 36, t: 'Empty plot', d: 'Reserved for the next idea. The digger has been here before, and it will be back.', c: '#f0a830' }
@@ -184,22 +209,31 @@ const RIDERS = [
 /* ---------- the readable page ---------- */
 const label = (e, cls = '') => `<svg class="${cls}" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" style="background:${e.c[0]}" aria-hidden="true"><circle cx="120" cy="55" r="52" fill="${e.c[1]}"/><g transform="translate(69 12) scale(.85)"><path d="${e.a}" fill="${e.c[2]}"/><path d="${e.b}" fill="${e.c[3]}"/></g></svg>`;
 $('list').innerHTML = ESSAYS.map((e) => `<li><a href="${SUB + e.u}">${label(e)}<b>${e.t}</b>${e.d}</a></li>`).join('');
-$('stops').innerHTML = [...JOBS, ...MORE].map((j) => `<li><div><h3>${j.t}</h3><p>${j.role}</p><p class="when">${j.w}</p></div><ul>${j.pts.map((q) => `<li>${q}</li>`).join('')}</ul></li>`).join('');
+const points = (j) => `<ul>${j.pts.map((q) => `<li>${q}</li>`).join('')}</ul>`, head = (j) => `<div><h3>${j.t}</h3><p>${j.role}</p><p class="when">${j.w}</p></div>`;
+$('stops').innerHTML = JOBS.filter((j) => !j.edu).map((j) => `<li>${head(j)}${points(j)}</li>`).join('');
+$('edu').innerHTML = [...JOBS.filter((j) => j.edu), ...MORE].map((j) => `<li>${head(j)}${points(j)}</li>`).join('');
+$('boxes').innerHTML = PATENTS.map((p) => `<li><h3>${p.t}</h3><p class="when">${p.st}</p><p>${p.d}</p><a href="https://patents.google.com/patent/${p.u}/en" target="_blank" rel="noopener">Read ${p.no}</a></li>`).join('');
 
 /* ---------- state ---------- */
 const fresh = () => ({ x: 0, z: 37, h: -Math.PI / 2, s: 0, vx: 0, vz: 0, rider: -1, done: [], seen: [], here: -1, left: true });
-let g = fresh(), mode = 'title', t = 0, last = 0;
+let R = null, g = fresh(), mode = 'title', t = 0, last = 0;
 const keys = {}, still = matchMedia('(prefers-reduced-motion: reduce)');
 let toastT = 0;
 const toast = (b, s, ms = 4200) => { $('toast').innerHTML = `<b>${b}</b>${s}`; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), ms); };
 const hud = () => { $('hFare').textContent = `Fares ${g.done.length}/${RIDERS.length}`; $('hStop').textContent = `Stops ${g.seen.length}/${PLACES.length}`; };
 
-/* ---------- rain ---------- */
-let raining = !still.matches;
-try { const v = localStorage.getItem('rain'); if (v) raining = v === 'on'; } catch {}
-const showRain = () => { $('wet').textContent = raining ? 'Rain on' : 'Rain off'; $('wet').setAttribute('aria-pressed', raining); };
-$('wet').onclick = () => { raining = !raining; showRain(); try { localStorage.setItem('rain', raining ? 'on' : 'off'); } catch {} };
-showRain();
+/* ---------- day, night and rain ---------- */
+let raining = false, day = true;
+const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+raining = saved('rain') === 'on'; day = saved('sky') !== 'night';
+const showSky = () => {
+  $('wet').textContent = raining ? 'Rain on' : 'Rain off'; $('wet').setAttribute('aria-pressed', raining);
+  $('sky').textContent = day ? 'Day' : 'Night'; $('sky').setAttribute('aria-label', `Time of day: ${day ? 'day' : 'night'}`); $('stage').classList.toggle('day', day);
+  if (R) R.light();
+};
+$('wet').onclick = () => { raining = !raining; save('rain', raining ? 'on' : 'off'); showSky(); };
+$('sky').onclick = () => { day = !day; save('sky', day ? 'day' : 'night'); showSky(); };
+showSky();
 
 /* ---------- sound ---------- */
 let ac = null, loud = false, eng = null;
@@ -219,7 +253,7 @@ $('snd').onclick = () => {
 const dlg = $('dlg');
 const show = (html) => { mode = 'card'; $('toast').classList.remove('on'); hold = null; Object.keys(keys).forEach((k) => (keys[k] = false)); dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelector('[data-do]').focus(); };
 dlg.addEventListener('close', () => { if (mode === 'card') { mode = 'play'; last = 0; $('cv').focus({ preventScroll: true }); } });
-dlg.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; dlg.close(); if (b.dataset.do === 'site') { mode = 'rest'; $('about').scrollIntoView(); } });
+dlg.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; dlg.close(); const to = { site: 'about', patents: 'patents' }[b.dataset.do]; if (to) { mode = 'rest'; $(to).scrollIntoView(); } });
 const LINKS = '<a class="btn" href="https://www.linkedin.com/in/anishkumarss" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://ssanishk.substack.com" target="_blank" rel="noopener">Substack</a>';
 const visit = (i, fare) => {
   const p = PLACES[i]; if (!g.seen.includes(i)) g.seen.push(i); hud(); paintRings(); $('open').hidden = true;
@@ -228,19 +262,20 @@ const visit = (i, fare) => {
   if (p.p !== undefined) { const a = document.querySelectorAll('#projects article')[p.p], s = a.querySelector('svg').cloneNode(true); s.setAttribute('class', 'art'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); art = s.outerHTML; body = a.querySelector('div').innerHTML.replace(/<h3>.*?<\/h3>/, ''); }
   if (p.w) body = `<p><b>${p.w}</b></p>` + body;
   if (p.links) extra = LINKS;
+  if (p.more) extra = '<button class="btn" data-do="patents">See all three</button>';
   show(`${art}<div class="in">${fare ? `<p class="fare">“${fare}”</p>` : ''}<h2 id="dT">${p.t}</h2>${body}<div class="row"><button class="btn go" data-do="close">Drive on</button>${extra}</div></div>`);
 };
 const finale = () => show(`<div class="in"><h2 id="dT">Meter’s off. Everyone’s home.</h2><p>You dropped all six passengers and stopped at ${g.seen.length} of ${PLACES.length} places. The town is yours now, so wander as long as you like.</p><p>If anything here made you curious, I’d love to hear from you.</p><div class="row"><button class="btn go" data-do="close">Keep driving</button>${LINKS}<button class="btn" data-do="site">See the full site</button></div></div>`);
 
 /* ---------- 3D ---------- */
-let R = null, paintRings = () => {}, hold = null;
+let paintRings = () => {}, hold = null;
 const build = () => {
   const T = THREE, cv = $('cv');
   const ren = new T.WebGLRenderer({ canvas: cv, antialias: true });
   ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(); scene.background = new T.Color('#0b1122'); scene.fog = new T.Fog('#0b1122', 46, 118);
   const cam = new T.PerspectiveCamera(38, 1, 1, 400);
-  scene.add(new T.HemisphereLight('#a9b8ea', '#3a3a58', .8));
+  const dome = new T.HemisphereLight('#a9b8ea', '#3a3a58', .8), skins = [], wets = [], lit = []; scene.add(dome);
   const sun = new T.DirectionalLight('#b4c4ff', .42); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 44, bottom: -44, near: 1, far: 130 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .05;
   scene.add(sun, sun.target);
@@ -248,14 +283,16 @@ const build = () => {
   // every still object is merged into one mesh with a colour per corner, so a phone can draw it
   const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), C = new T.Color();
   const GLOW = { '#ffe28a': '#ffb956', '#bfe9f5': '#ffd08a', '#ffe9a8': '#ffc676', '#7a5a7e': '#d98f45', '#fff3c4': '#fff3c4', '#e02f2f': '#ff3a2a' }, hsl = {};
+  // the same town by day: colours not listed here are used as they are, slightly softened
+  const DAY = { '#4c5470': '#c4b189', '#a6adc2': '#ece7da', '#646c88': '#d3cab6', '#1d2337': '#5a5f66', '#2c3248': '#4b5157', '#141a2e': '#43525c', '#ffe28a': '#58717e', '#bfe9f5': '#86aab6', '#ffe9a8': '#8a6f4c', '#7a5a7e': '#6a4c40', '#fff3c4': '#f4ecd2', '#e02f2f': '#b8372a', '#7a4438': '#b46c53', '#8a6a3c': '#cda66a', '#3d4570': '#6f86a3', '#5a5f78': '#a8aaa6', '#2f5f62': '#6f9a93', '#74504a': '#c08f7b', '#4f6a86': '#93b1c2', '#8b8577': '#dcd1b8', '#1b1d26': '#23262d', '#1d4a45': '#3c7a6c', '#8a4a44': '#a9655a' };
   const batch = (raw) => {
-    const A = [[], [], []], L = [[], [], []];
-    const geom = ([P, N, K]) => { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); b.setAttribute('color', new T.Float32BufferAttribute(K, 3)); return b; };
+    const A = [[], [], [], []], L = [[], [], [], []], D = new T.Color();
+    const geom = ([P, N, K, Y]) => { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); b.setAttribute('color', new T.Float32BufferAttribute(K, 3)); skins.push([b, b.attributes.color, new T.Float32BufferAttribute(Y, 3)]); return b; };
     const put = (geo, col, x, y, z, ry = 0, rx = 0, rz = 0) => {
       M.compose(new T.Vector3(x, y, z), Q.setFromEuler(E.set(rx, ry, rz)), new T.Vector3(1, 1, 1));
-      const f = geo.index ? geo.toNonIndexed() : geo; f.applyMatrix4(M); f.computeVertexNormals(); const [P, N, K] = GLOW[col] ? L : A; C.set(GLOW[col] || col); if (!raw && !GLOW[col]) { C.getHSL(hsl); C.setHSL(hsl.h, hsl.s * .85, hsl.l * .86); }
+      const f = geo.index ? geo.toNonIndexed() : geo; f.applyMatrix4(M); f.computeVertexNormals(); const [P, N, K, Y] = GLOW[col] ? L : A; D.set(DAY[col] || col); D.getHSL(hsl); D.setHSL(hsl.h, hsl.s * .82, hsl.l); C.set(GLOW[col] || col); if (!raw && !GLOW[col]) { C.getHSL(hsl); C.setHSL(hsl.h, hsl.s * .85, hsl.l * .86); }
       const p = f.attributes.position.array, n = f.attributes.normal.array;
-      for (let i = 0; i < p.length; i += 3) { P.push(p[i], p[i + 1], p[i + 2]); N.push(n[i], n[i + 1], n[i + 2]); K.push(C.r, C.g, C.b); }
+      for (let i = 0; i < p.length; i += 3) { P.push(p[i], p[i + 1], p[i + 2]); N.push(n[i], n[i + 1], n[i + 2]); K.push(C.r, C.g, C.b); Y.push(D.r, D.g, D.b); }
     };
     return {
       box: (x, y, z, w, h, d, col, ry) => put(new T.BoxGeometry(w, h, d), col, x, y + h / 2, z, ry),
@@ -272,7 +309,7 @@ const build = () => {
   };
   const WET = { blending: T.AdditiveBlending, depthTest: false, depthWrite: false, side: T.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: T.EqualStencilFunc };
   const picture = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const x = new T.CanvasTexture(c); x.anisotropy = 4; return x; };
-  const board = (x, y, z, w, h, paint, parent = scene) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: picture(Math.round(w * 64), Math.round(h * 64), paint) })); m.position.set(x, y, z); parent.add(m); if (parent === scene) { const q = new T.Mesh(m.geometry, new T.MeshBasicMaterial({ map: m.material.map, color: '#4a4a4a', ...WET })); q.position.set(x, -y, z); q.scale.y = -1; q.renderOrder = -2; scene.add(q); } return m; };
+  const board = (x, y, z, w, h, paint, parent = scene) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: picture(Math.round(w * 64), Math.round(h * 64), paint) })); m.position.set(x, y, z); parent.add(m); if (parent === scene) { const q = new T.Mesh(m.geometry, new T.MeshBasicMaterial({ map: m.material.map, color: '#4a4a4a', ...WET })); q.position.set(x, -y, z); q.scale.y = -1; q.renderOrder = -2; scene.add(q); wets.push(q); } return m; };
   const words = (s, bg, fg) => (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; let px = h * .72; do { c.font = `700 ${px}px "Khand",sans-serif`; px -= 2; } while (c.measureText(s).width > w * .9); c.fillText(s, w / 2, h * .55); };
 
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -332,20 +369,20 @@ const build = () => {
   // street lamps
   const soft = picture(128, 128, (c) => { const q = c.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.35, 'rgba(255,255,255,.42)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 128, 128); });
   const poolG = new T.PlaneGeometry(1, 1); poolG.rotateX(-Math.PI / 2);
-  const pool = (x, z, d, col, y = .11) => { const m = new T.Mesh(poolG, new T.MeshBasicMaterial({ map: soft, color: col, blending: T.AdditiveBlending, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.scale.set(d, 1, d); scene.add(m); return m; };
-  const halo = (x, y, z, d) => { const m = new T.Sprite(new T.SpriteMaterial({ map: soft, color: '#7a4516', blending: T.AdditiveBlending, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.scale.set(d, d, 1); scene.add(m); };
+  const pool = (x, z, d, col, y = .11) => { const m = new T.Mesh(poolG, new T.MeshBasicMaterial({ map: soft, color: col, blending: T.AdditiveBlending, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.scale.set(d, 1, d); scene.add(m); lit.push(m); return m; };
+  const halo = (x, y, z, d) => { const m = new T.Sprite(new T.SpriteMaterial({ map: soft, color: '#7a4516', blending: T.AdditiveBlending, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.scale.set(d, d, 1); scene.add(m); lit.push(m); };
   const lamp = (x, z, dx, dz) => { s.cyl(x, 0, z, .13, 7, '#2c3248', .09, 7); s.box(x + dx * .9, 6.9, z + dz * .9, dx ? 2 : .12, .12, dz ? 2 : .12, '#2c3248'); s.box(x + dx * 1.7, 6.72, z + dz * 1.7, .8, .16, .8, '#ffe28a'); solid(x, z, .4, .4); pool(x + dx * 2, z + dz * 2, 17, '#8a5a26'); halo(x + dx * 1.7, 6.7, z + dz * 1.7, 4.4); };
   [-36, 0, 36].forEach((r) => { [-55, -44, -26, -8, 8, 26, 46, 55].forEach((x) => lamp(x, r + 6.1, 0, -1)); [-18, 18].forEach((z) => lamp(r + 5.6, z, -1, 0)); });
   PLACES.forEach((p) => pool(p.x, p.r - 6, 13, p.e === undefined ? '#6e4a22' : '#3d4a63'));
   RIDERS.forEach((p) => pool(p.x, p.r + 5.7, 6, '#7c86a8', .13));
   const rm = road.mesh({ specular: '#4a5a86', shininess: 46, stencilWrite: true, stencilRef: 1, stencilZPass: T.ReplaceStencilOp }); rm.renderOrder = -3; rm.castShadow = false;
-  const gl = s.glow(), wet = new T.Mesh(gl.geometry, new T.MeshBasicMaterial({ vertexColors: true, color: '#555555', ...WET })); wet.scale.y = -1; wet.renderOrder = -2;
+  const gl = s.glow(), wet = new T.Mesh(gl.geometry, new T.MeshBasicMaterial({ vertexColors: true, color: '#555555', ...WET })); wet.scale.y = -1; wet.renderOrder = -2; wets.push(wet);
   scene.add(rm, wet, s.mesh(), gl);
 
   // stop markers on the road
   const ringG = new T.RingGeometry(2.3, 2.9, 28); ringG.rotateX(-Math.PI / 2);
   const rings = PLACES.map((p) => { const m = new T.Mesh(ringG, new T.MeshBasicMaterial({ color: '#f0a830' })); m.position.set(p.x, .12, p.r - 1.6); scene.add(m); return m; });
-  paintRings = () => rings.forEach((m, i) => m.material.color.set(g.seen.includes(i) ? '#4a5273' : '#f0a830'));
+  paintRings = () => rings.forEach((m, i) => m.material.color.set(g.seen.includes(i) ? (day ? '#949aa1' : '#4a5273') : '#f0a830'));
 
   // the auto, facing +z
   const auto = new T.Group(), body = new T.Group(), a = batch(true);
@@ -361,7 +398,7 @@ const build = () => {
   scene.add(auto);
   const beam = new T.SpotLight('#ffe2a6', 2.6, 44, .5, .8, 1.1); beam.position.set(0, 1.9, 1.8); beam.target.position.set(0, .2, 13); auto.add(beam, beam.target);
   const throwL = pool(0, 9.6, 1, '#a88a55', .14); throwL.scale.set(8.5, 1, 17); auto.add(throwL);
-  const flare = new T.Sprite(new T.SpriteMaterial({ map: soft, color: '#c9a566', blending: T.AdditiveBlending, transparent: true, depthWrite: false })); flare.scale.set(2.6, 2.6, 1); flare.position.set(0, 1.12, 2.2); auto.add(flare);
+  const flare = new T.Sprite(new T.SpriteMaterial({ map: soft, color: '#c9a566', blending: T.AdditiveBlending, transparent: true, depthWrite: false })); flare.scale.set(2.6, 2.6, 1); flare.position.set(0, 1.12, 2.2); auto.add(flare); lit.push(flare);
   const DROPS = 420, rp = new Float32Array(DROPS * 6), drops = Array.from({ length: DROPS }, () => [Math.random() * 60, Math.random() * 26, Math.random() * 60]);
   const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(rp, 3)); const rain = new T.LineSegments(rg, new T.LineBasicMaterial({ color: '#9db0e0', transparent: true, opacity: .32 })); rain.frustumCulled = false; scene.add(rain);
   const person = (col) => { const p = batch(); p.cyl(0, 0, 0, .42, 1.15, col, .3); p.ball(0, 1.5, 0, .36, '#b57a52'); p.dome(0, 1.56, -.03, .38, INK); return p.mesh(); };
@@ -444,7 +481,18 @@ const build = () => {
     ren.render(scene, cam);
   };
   const look = new T.Vector3();
-  return { step, draw, honk, cows };
+  const light = () => {
+    const sky = day ? (raining ? '#93a4ad' : '#a8ccd8') : '#0b1122';
+    scene.background.set(sky); scene.fog.color.set(sky); scene.fog.near = day ? 62 : 46; scene.fog.far = day ? 175 : 118;
+    dome.color.set(day ? '#ffffff' : '#a9b8ea'); dome.groundColor.set(day ? '#a99a84' : '#3a3a58'); dome.intensity = day ? (raining ? .7 : .62) : .8;
+    sun.color.set(day ? '#ffedcb' : '#b4c4ff'); sun.intensity = day ? (raining ? .14 : .5) : .42;
+    beam.intensity = day ? 0 : 2.6; lit.forEach((m) => (m.visible = !day));
+    wets.forEach((m) => { m.visible = !day || raining; m.material.color.set(day ? '#2c2c2c' : '#4e4e4e'); });
+    rm.material.specular.set(day ? (raining ? '#39424a' : '#0a0a0a') : '#4a5a86'); rain.material.color.set(day ? '#eef4f7' : '#9db0e0'); rain.material.opacity = day ? .5 : .32;
+    skins.forEach(([b, n, d]) => b.setAttribute('color', day ? d : n)); paintRings();
+  };
+  light();
+  return { step, draw, honk, cows, light };
 };
 
 /* ---------- input ---------- */
